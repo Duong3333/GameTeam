@@ -1,5 +1,5 @@
 extends "res://scripts/features/feature.gd"
-# MENU TẠM DỪNG (ESC): mở khi đang rảnh ngoài khuôn viên để chỉnh âm lượng, tiếp tục hoặc về Menu chính.
+# MENU TẠM DỪNG (P): mở khi đang rảnh ngoài khuôn viên để chỉnh âm lượng, tiếp tục hoặc về Menu chính.
 
 const MAIN_MENU_SCENE := "res://scripts/menu/main_menu.tscn"
 const SETTINGS_PATH := "user://settings.cfg"
@@ -35,7 +35,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var kc := k.keycode
 	var pk := k.physical_keycode
 	if _layer.visible:
-		if kc == KEY_ESCAPE or pk == KEY_ESCAPE or kc == KEY_1 or kc == KEY_KP_1:
+		if kc == KEY_P or pk == KEY_P or kc == KEY_ESCAPE or pk == KEY_ESCAPE or kc == KEY_1 or kc == KEY_KP_1:
 			_close_pause()
 			get_viewport().set_input_as_handled()
 		elif kc == KEY_2 or kc == KEY_KP_2:
@@ -48,7 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_go_to_main_menu()
 			get_viewport().set_input_as_handled()
 		return
-	if (kc == KEY_ESCAPE or pk == KEY_ESCAPE) and not game.is_busy() and not get_tree().paused:
+	if (kc == KEY_P or pk == KEY_P) and not game.is_busy() and not get_tree().paused:
 		_open_pause()
 		get_viewport().set_input_as_handled()
 
@@ -66,6 +66,10 @@ func _close_pause() -> void:
 	finish()
 
 func _go_to_main_menu() -> void:
+	for feature in game.features:
+		if feature != null and is_instance_valid(feature) and feature.has_method("save_game"):
+			feature.call("save_game")
+			break
 	_layer.visible = false
 	get_tree().paused = false
 	finish()
@@ -229,7 +233,7 @@ func _build_ui() -> void:
 	_vol_slider.value_changed.connect(_on_volume_changed)
 	box.add_child(_vol_slider)
 
-	var btn_resume := _make_btn("[1] Tiếp tục chơi (Esc)", Color("1e3a5f"))
+	var btn_resume := _make_btn("[1] Tiếp tục chơi (P)", Color("1e3a5f"))
 	btn_resume.custom_minimum_size.y = 20
 	btn_resume.pressed.connect(_close_pause)
 	box.add_child(btn_resume)

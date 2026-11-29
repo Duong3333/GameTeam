@@ -11,6 +11,7 @@ extends "res://scripts/features/feature.gd"
 const ROLE_TALK_RANGE := 30.0
 const ROLE_SPEED := 20.0
 const ROLE_WALK_RADIUS := 36.0
+const BAO_VE_WALK_RADIUS := 22.0
 const ROLE_SAY_TIME := 4.5
 const Schedule := preload("res://scripts/features/schedule_data.gd")
 
@@ -41,7 +42,7 @@ const ROLE_NPCS := {
 		],
 	},
 	"bao_ve": {
-		"name": "Bác bảo vệ", "home": Vector2(770, 928),
+		"name": "Bác bảo vệ", "home": Vector2(1410, 1390),
 		"lines": ["Hôm nay ăn mặc đẹp đấy chàng trai.", "Mà thẻ sinh viên của em đâu?"],
 	},
 	"giu_xe": {
@@ -49,7 +50,7 @@ const ROLE_NPCS := {
 		"lines": ["Cứ giữ thói quen đi sớm này nhé chàng trai.", "Chúc cậu có một ngày tốt lành."],
 	},
 	"lao_cong": {
-		"name": "Cô lao công", "home": Vector2(930, 884),
+		"name": "Cô lao công", "home": Vector2(2023, 1385),
 		"lines": ["Phải lau dọn sạch sẽ để có môi trường tốt hơn cho các con học mới được.", "Lao động là vinh quang."],
 	},
 }
@@ -122,11 +123,14 @@ func update_role_npc(n: Dictionary, delta: float) -> void:
 		var dirs := [Vector2.ZERO, Vector2.ZERO, Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]
 		n.dir = dirs[randi() % dirs.size()]
 		var off: Vector2 = n.pos - n.home
-		if off.length() > ROLE_WALK_RADIUS:   # đi quá xa thì quay về chỗ đứng
+		var max_r: float = BAO_VE_WALK_RADIUS if n.role == "bao_ve" else ROLE_WALK_RADIUS
+		if off.length() > max_r:   # đi quá xa thì quay về chỗ đứng
 			n.dir = Vector2(-signf(off.x), 0.0) if absf(off.x) > absf(off.y) else Vector2(0.0, -signf(off.y))
 		if n.dir != Vector2.ZERO:
 			n.face = role_face(n.dir)
 	var np: Vector2 = game.move_entity(n.pos, n.dir * ROLE_SPEED * delta)
+	if n.role == "bao_ve" and np.y > game.GATE_Y - 2.0:
+		np.y = n.pos.y
 	if np == n.pos and n.dir != Vector2.ZERO:
 		n.timer = 0.0
 		n.dir = Vector2.ZERO

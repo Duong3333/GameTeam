@@ -766,7 +766,7 @@ func _build_panels() -> void:
 	_make_panel("settings", "Cài đặt", vb)
 
 	# --- Hướng dẫn / Giới thiệu ---
-	_make_panel("help", "Hướng dẫn", _body_label("W A S D  :  di chuyển\nE  :  tương tác\nTab  :  mở sổ tay\nEsc  :  tạm dừng\n\nMục tiêu: sống sót một ngày ở HCMUS - đi học đúng giờ, giữ GPA, rèn luyện và cân đối tiền bạc."))
+	_make_panel("help", "Hướng dẫn", _body_label("W A S D  :  di chuyển\nE  :  tương tác\nTab  :  mở sổ tay\nP  :  tạm dừng\n\nMục tiêu: sống sót một ngày ở HCMUS - đi học đúng giờ, giữ GPA, rèn luyện và cân đối tiền bạc."))
 	var about := "Daily US\n%s\n\nPhiên bản %s  -  Làm bằng Godot Engine" % [SUBTITLE, VERSION]
 	if not team_members.is_empty():
 		about += "\n\nNhóm thực hiện:\n" + "\n".join(team_members)
@@ -1029,6 +1029,8 @@ func _on_new_game() -> void:
 	_play_story(STORY_NEW, func():
 		if FileAccess.file_exists(save_path):
 			DirAccess.remove_absolute(save_path)
+		if FileAccess.file_exists("user://canteen_economy.cfg"):
+			DirAccess.remove_absolute("user://canteen_economy.cfg")
 		_start_game("new"))
 
 

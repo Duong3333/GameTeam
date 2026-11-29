@@ -23,4 +23,5 @@ const LIST := [
 	"res://scripts/features/game_pace.gd",       # Làm chậm thời gian để người chơi khám phá; quiz chậm thêm 10 lần
 	"res://scripts/features/pause_menu.gd",      # Menu tạm dừng khi bấm Esc để quay về Menu chính
 	"res://scripts/features/rasengan.gd",        # Rasengan: bấm K gần NPC để tung cầu chakra
+	"res://scripts/features/save_manager.gd",    # Tự động lưu và tải tiến trình game (user://save.json)
 ]

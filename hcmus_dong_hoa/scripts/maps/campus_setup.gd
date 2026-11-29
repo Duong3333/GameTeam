@@ -84,7 +84,7 @@ func setup_collision() -> void:
 	solids.append(Rect2(GATE_X - 14.0, GATE_Y - 50.0, 16.0, 64.0))
 	solids.append(Rect2(GATE_X + GATE_W - 2.0, GATE_Y - 50.0, 16.0, 64.0))
 	solids.append(Rect2(GATE_PANEL.position.x, GATE_PANEL.position.y, GATE_PANEL.size.x, GATE_PANEL.size.y))
-	solids.append(Rect2(GUARD_BOOTH.position.x, GUARD_BOOTH.position.y, GUARD_BOOTH.size.x, GUARD_BOOTH.size.y))
+	solids.append(Rect2(GUARD_BOOTH.position.x - 4.0, GUARD_BOOTH.position.y - 7.0, GUARD_BOOTH.size.x + 8.0, GUARD_BOOTH.size.y + 7.0))
 	for s in STALLS:
 		solids.append(s["rect"])
 	solids.append(PARKING1_RECT)
@@ -421,8 +421,6 @@ func setup_hud() -> void:
 	hud = make_label(hl, Vector2(6, 60), 9)
 	hud.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hud.custom_minimum_size = Vector2(300, 0)
-	var hint := make_label(hl, Vector2(6, 254), 9)
-	hint.text = "W A S D: di chuyển   Tab: sổ tay   E: tương tác"
 
 func make_label(parent: Node, pos: Vector2, sz: int) -> Label:
 	var l := Label.new()

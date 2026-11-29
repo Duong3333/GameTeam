@@ -190,6 +190,8 @@ var _eco_sig := ""           # dấu vết dữ liệu đã lưu lần cuối, �
 var _eco_ready := false
 var _layer: CanvasLayer
 var _painter: Node2D
+var _yard_tex: ImageTexture
+var _floor_tex: ImageTexture
 var _ui: CanvasLayer
 var _wallet: Label
 var _pos := START_POS
@@ -2030,20 +2032,36 @@ func _paint() -> void:
 		p.rc(0, 0, VIEW.x, VIEW.y, Color(0, 0, 0, _fade))
 
 # ---------- sàn: gạch xám 24px có ron, góc sáng, vết xước; viền khảm quanh hai cụm bàn ----------
-func _paint_floor(p: Node2D) -> void:
+func _ensure_floor_tex(p: Node2D) -> void:
+	if _floor_tex != null:
+		return
+	var img := Image.create(480, 204, false, Image.FORMAT_RGBA8)
+	img.fill(Color("cdd0d4"))
+	var c_a := Color("cdd0d4")
+	var c_b := Color("c4c8cd")
+	var c_hi := Color("dfe2e5")
+	var c_lo := Color("a9aeb5")
+	var c_sc1 := Color("b6bbc1")
+	var c_sc2 := Color("b9bec4")
 	for ty in range(58, 262, 24):
 		for tx in range(0, 480, 24):
+			var iy := ty - 58
 			var odd := int((tx + ty) / 24.0) % 2 == 0
-			p.rc(tx, ty, 24, 24, Color("cdd0d4") if odd else Color("c4c8cd"))
-			p.rc(tx, ty, 24, 1, Color("dfe2e5"))
-			p.rc(tx, ty, 1, 24, Color("dfe2e5"))
-			p.rc(tx + 23, ty, 1, 24, Color("a9aeb5"))
-			p.rc(tx, ty + 23, 24, 1, Color("a9aeb5"))
+			img.fill_rect(Rect2i(tx, iy, 24, 24), c_a if odd else c_b)
+			img.fill_rect(Rect2i(tx, iy, 24, 1), c_hi)
+			img.fill_rect(Rect2i(tx, iy, 1, 24), c_hi)
+			img.fill_rect(Rect2i(tx + 23, iy, 1, 24), c_lo)
+			img.fill_rect(Rect2i(tx, iy + 23, 24, 1), c_lo)
 			var h: int = p.hs(tx, ty)
 			if h < 40:
-				p.rc(tx + 4 + h % 13, ty + 5 + (h * 7) % 12, 3, 1, Color("b6bbc1"))
+				img.fill_rect(Rect2i(tx + 4 + h % 13, iy + 5 + (h * 7) % 12, 3, 1), c_sc1)
 			if h > 82:
-				p.rc(tx + 9 + h % 7, ty + 12 + h % 5, 1, 2, Color("b9bec4"))
+				img.fill_rect(Rect2i(tx + 9 + h % 7, iy + 12 + h % 5, 1, 2), c_sc2)
+	_floor_tex = ImageTexture.create_from_image(img)
+
+func _paint_floor(p: Node2D) -> void:
+	_ensure_floor_tex(p)
+	p.draw_texture_rect(_floor_tex, Rect2(0, 58, 480, 204), false)
 	# bóng chân tường sau
 	p.rc(0, 58, 480, 3, Color(0, 0, 0, 0.16))
 	p.rc(0, 61, 480, 3, Color(0, 0, 0, 0.07))
@@ -2685,22 +2703,36 @@ func _draw_front_body() -> void:
 	_repaint_yard_items()
 	_paint_prompt_outdoor()
 
-func _paint_yard_ground() -> void:
-	var r := YARD.intersection(game.view)
-	if r.size.x <= 0.0 or r.size.y <= 0.0:
+func _ensure_yard_tex() -> void:
+	if _yard_tex != null:
 		return
-	game.rc(r.position.x, r.position.y, r.size.x, r.size.y, C_GRAVEL)
-	var x0 := int(r.position.x) - int(r.position.x) % 3
-	var y0 := int(r.position.y) - int(r.position.y) % 3
-	for gy in range(y0, int(r.end.y), 3):
-		for gx in range(x0, int(r.end.x), 3):
+	var w := int(YARD.size.x)
+	var h_px := int(YARD.size.y)
+	var x0 := int(YARD.position.x)
+	var y0 := int(YARD.position.y)
+	var img := Image.create(w, h_px, false, Image.FORMAT_RGBA8)
+	img.fill(C_GRAVEL)
+	var c1 := Color("e6e7e9")
+	var c2 := Color("9fa2a7")
+	var c3 := Color("b3b5ba")
+	for ly in range(0, h_px, 3):
+		var gy := y0 + ly
+		for lx in range(0, w, 3):
+			var gx := x0 + lx
 			var h: int = game.hs(gx, gy)
 			if h < 22:
-				game.rc(gx, gy, 2, 1, Color("e6e7e9"))
-			elif h < 44:
-				game.rc(gx, gy + 1, 1, 2, Color("9fa2a7"))
+				img.fill_rect(Rect2i(lx, ly, mini(2, w - lx), 1), c1)
+			elif h < 44 and ly + 1 < h_px:
+				img.fill_rect(Rect2i(lx, ly + 1, 1, mini(2, h_px - ly - 1)), c2)
 			elif h < 52:
-				game.rc(gx, gy, 2, 2, Color("b3b5ba"))
+				img.fill_rect(Rect2i(lx, ly, mini(2, w - lx), mini(2, h_px - ly)), c3)
+	_yard_tex = ImageTexture.create_from_image(img)
+
+func _paint_yard_ground() -> void:
+	if not game.view.intersects(YARD):
+		return
+	_ensure_yard_tex()
+	game.draw_texture_rect(_yard_tex, YARD, false)
 	# viền đá: mép trái, mép dưới, mép phải của sân
 	var curb := Color("d9d5c9")
 	var curb_dk := Color("8d8a80")

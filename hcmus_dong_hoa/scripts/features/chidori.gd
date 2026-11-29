@@ -242,10 +242,6 @@ func _face_index(direction: Vector2) -> int:
 
 func draw_front_layer() -> void:
 	if not active:
-		if not game.is_busy() and _cooldown <= 0.0:
-			var nearby: Variant = _find_target()
-			if nearby != null and game.view.grow(34.0).has_point(nearby["pos"]):
-				game.ctext("[J] Chidori   [K] Rasengan", nearby["pos"].x - 69.0, nearby["pos"].y - 53.0, 138.0, 8, ELECTRIC_BLUE)
 		return
 	var player := _player_pos()
 	var target_pos: Vector2 = _target["pos"] if _target is Dictionary else player + _dash_dir * 24.0

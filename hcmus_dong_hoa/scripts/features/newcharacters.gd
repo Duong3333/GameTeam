@@ -23,7 +23,7 @@ const ROLE_NPCS := {
 		"lines": ["Thầy thấy điểm tuần này cao lắm, hay hôm nay mình Harmony nha các em.", "Các em mở máy làm bài test trên Moodles nhé."],
 	},
 	"bao_ve": {
-		"name": "Bác bảo vệ", "home": Vector2(770, 928),
+		"name": "Bác bảo vệ", "home": Vector2(1405, 1390),
 		"lines": ["Hôm nay ăn mặc đẹp đấy chàng trai.", "Mà thẻ sinh viên của em đâu?"],
 	},
 	"giu_xe": {
@@ -31,7 +31,7 @@ const ROLE_NPCS := {
 		"lines": ["Cứ giữ thói quen đi sớm này nhé chàng trai.", "Chúc cậu có một ngày tốt lành."],
 	},
 	"lao_cong": {
-		"name": "Cô lao công", "home": Vector2(930, 884),
+		"name": "Cô lao công", "home": Vector2(2023, 1385),
 		"lines": ["Phải lau dọn sạch sẽ để có môi trường tốt hơn cho các con học mới được.", "Lao động là vinh quang."],
 	},
 }
