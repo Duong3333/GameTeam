@@ -84,6 +84,7 @@ var _say_t := 0.0
 var _say_i := -1
 var _npcs: Array = []         # NPC trong sảnh: 1 người chơi đàn + các bạn nằm ngủ
 var _solid: Array = []        # vật cản trong sảnh
+var piano_listen_total := 0.0
 
 func _ready() -> void:
 	# Cửa của Nhà Điều hành do bản đồ gốc tính sẵn; lấy đúng tọa độ đó để cửa đi theo khi công trình bị dời.
@@ -231,6 +232,8 @@ func _process(delta: float) -> void:
 	_clock += delta
 	_say_t = maxf(_say_t - delta, 0.0)
 	_banner = maxf(_banner - delta, 0.0)
+	if not _closing:
+		piano_listen_total += delta
 	if _closing:
 		_fade = minf(_fade + delta * 4.0, 1.0)
 		if _fade >= 1.0:

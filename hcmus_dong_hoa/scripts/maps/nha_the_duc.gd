@@ -137,6 +137,7 @@ var _seat := -1                # chỉ số chỗ đang ngồi, -1 = đang đứ
 var _sit_from := START_POS     # vị trí trước khi ngồi (dự phòng khi đứng dậy)
 var _solid_h: Array = []       # độ cao chặn bóng của từng phần tử trong _solid (song song với _solid)
 var _balls: Array = []         # các quả bóng: kind, pos (vị trí trên sàn), z (độ cao), vel, vz, moving
+var soccer_kicks_total := 0
 var _held := -1                # chỉ số quả bóng đang cầm, -1 = tay không
 var _charging := false         # đang giữ F để lấy lực
 var _charge := 0.0
@@ -467,6 +468,8 @@ func _release_ball() -> void:
 	b.vel = dir * spd
 	b.vz = vz
 	b.moving = true
+	if kick:
+		soccer_kicks_total += 1
 	_held = -1
 	_charging = false
 	_charge = 0.0

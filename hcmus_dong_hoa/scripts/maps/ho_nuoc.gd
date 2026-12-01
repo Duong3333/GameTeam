@@ -498,8 +498,12 @@ static func _draw_neat_hedge(canvas: CanvasItem, x: float, y: float, w: float) -
 
 static func _draw_park_bench(canvas: CanvasItem, pos: Vector2, _rot: float = 0.0) -> void:
 	var p := pos
-	# Bóng đổ
-	canvas.draw_colored_polygon(_oval(p + Vector2(0, 2), 7.0, 2.5, 8), Color(0, 0, 0, 0.20))
+	# Bóng đổ lệch xuống phải theo mặt ghế và từng chân, để không bị chìm
+	# thành một vệt mờ duy nhất trên nền lát đá.
+	canvas.draw_colored_polygon(_oval(p + Vector2(2.0, 5.0), 10.0, 4.2, 16), Color(0, 0, 0, 0.18))
+	canvas.draw_rect(Rect2(p.x - 4.0, p.y - 2.0, 12.0, 3.0), Color(0, 0, 0, 0.22))
+	canvas.draw_rect(Rect2(p.x - 3.0, p.y + 1.0, 2.5, 4.0), Color(0, 0, 0, 0.20))
+	canvas.draw_rect(Rect2(p.x + 5.0, p.y + 1.0, 2.5, 4.0), Color(0, 0, 0, 0.20))
 	# Chân ghế
 	canvas.draw_rect(Rect2(p.x - 5, p.y - 3, 2, 4), C_BENCH_LEG)
 	canvas.draw_rect(Rect2(p.x + 3, p.y - 3, 2, 4), C_BENCH_LEG)

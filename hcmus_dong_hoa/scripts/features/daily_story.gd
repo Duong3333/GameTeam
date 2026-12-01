@@ -3,6 +3,7 @@ extends "res://scripts/features/feature.gd"
 # Chỉ hiện 1 lần/ngày. Nhấn Enter / Space / Esc để bỏ qua.
 
 const Schedule := preload("res://scripts/features/schedule_data.gd")
+const WEEK_ONE_QUEST_VERSION := 3
 
 # ---------- NỘI DUNG CỐT TRUYỆN THEO NGÀY ----------
 # Key = game.day (0 = ngày đầu tiên, tính từ Thứ 2 tuần 1)
@@ -14,34 +15,34 @@ const DAY_STORIES: Dictionary = {
 		"Ở sân trường, vài gương mặt mới cũng đang loay hoay tìm đường như bạn."
 	],
 	1: [
-		"☕  Sáng thứ Ba. Bạn tìm ra con đường đến giảng đường nhanh hơn hôm qua.",
-		"Vài người bạn mới bắt đầu quen mặt nhau ở hành lang Tòa B.",
-		"Hôm nay không có tiết trong thời khóa biểu — bạn tranh thủ làm quen khuôn viên và xem trước bài ngày mai."
+		"🧮  Thứ Ba, bạn có ca thực hành Vi tích phân ở B4.2 rồi học lý thuyết buổi chiều.",
+		"Thầy LKH nhắc cả lớp ghi lại câu nào chưa hiểu để hỏi sau giờ học.",
+		"Bác bảo vệ bảo rằng hồ trường có vài con cá rất khó câu."
 	],
 	2: [
-		"📚  Thứ Tư. Thư viện đông hơn mọi ngày — ai cũng đang tìm tài liệu.",
-		"Bạn ghé qua và mượn được một cuốn giáo trình còn sót lại trên kệ.",
-		"\"Tích lũy kiến thức từng ngày\" — câu khẩu hiệu dán trên cửa thư viện."
+		"💻  Thứ Tư, Cơ sở lập trình chiếm gần hết buổi sáng.",
+		"Buổi chiều, bạn có ca thực hành Nhập môn Công nghệ Thông tin ở Tòa D.",
+		"Thầy LĐK nhắc kiểm tra lại bài trước khi nộp — hôm nay lịch học khá dày."
 	],
 	3: [
-		"💻  Thứ Năm. Cơ sở lập trình buổi sáng, thực hành nối tiếp đến tận chiều.",
-		"Thầy LĐK nhắc cả lớp kiểm tra lại bài trước khi nộp.",
-		"Canteen hôm nay có món mới — nghe đồn ngon hơn thường lệ."
+		"🖥  Thứ Năm, tiết Nhập môn Công nghệ Thông tin ở Tòa E bắt đầu lúc 12:40.",
+		"Thầy DNHD nhắc cả lớp đừng chỉ làm game bằng vibe code mà không hiểu chương trình.",
+		"Nhớ vào đúng phòng và ngồi vào bàn trước khi hết tiết nhé."
 	],
 	4: [
-		"🎵  Thứ Sáu! Cả trường có vẻ vui hơn hẳn vì sắp đến cuối tuần.",
-		"Nhóm sinh viên ngoài sân đang tập văn nghệ chuẩn bị cho sự kiện tháng sau.",
-		"Bạn nhắc nhở bản thân: tuần sau còn bài tập chưa nộp."
+		"🎵  Thứ Sáu, bạn có ca thực hành Toán rời rạc buổi sáng.",
+		"Sau giờ học, hội trường B mở cửa cho sinh viên ngồi nghỉ và nghe thử chương trình cuối tuần.",
+		"Thử ngồi yên một chút — có khi gặp được người cần giúp."
 	],
 	5: [
-		"☁  Thứ Bảy. Trường vắng hơn, chỉ còn vài nhóm ở lại học nhóm.",
-		"Tiếng lá cây xào xạc trong gió — một buổi sáng yên tĩnh hiếm có.",
-		"Đây là lúc tốt để ôn lại bài vở trước tuần mới."
+		"🎣  Thứ Bảy. Không có tiết học, khu hồ yên ắng hơn thường lệ.",
+		"Bác bảo vệ đố bạn câu được cá koi vàng — nghe nói cả tháng mới có người gặp một lần.",
+		"Cẩn thận kẻo vớt lên đôi dép tổ ong của ai đó."
 	],
 	6: [
-		"🌿  Chủ nhật. Khuôn viên trường gần như trống vắng.",
-		"Bạn tranh thủ đi dạo quanh sân, nhìn lại một tuần đã qua.",
-		"Ngày mai lại bắt đầu — sẵn sàng chưa?"
+		"🌿  Chủ nhật. Bạn ghé cổng trường trước khi bắt đầu tuần mới.",
+		"Bác bảo vệ kể chuyện ngày xưa từng cứu một con cá mắc cạn ở mép hồ.",
+		"Tặng bác một con cá bạn câu được — coi như lời cảm ơn vì đã chỉ chỗ câu."
 	],
 	7: [
 		"📝  Tuần 2 bắt đầu. Thời khóa biểu đã vào nếp hơn tuần trước.",
@@ -161,9 +162,20 @@ const DAY_STORIES: Dictionary = {
 
 # Mốc nhiệm vụ mở cùng ngày có sự kiện. Mục tiêu chỉ dẫn đường, không phạt nếu bỏ lỡ.
 const STORY_OBJECTIVES: Array[Dictionary] = [
-	{"day": 0, "title": "Ngày đầu ở HCMUS", "text": "Tìm và vào Nhà Thể Dục — nơi có tiết học đầu tiên.", "kind": "enter_module", "module": "nha_the_duc.gd"},
-	{"day": 2, "title": "Mượn giáo trình", "text": "Vào Thư viện Tòa C, nói chuyện với thủ thư và mượn một cuốn sách.", "kind": "borrow_book"},
-	{"day": 3, "title": "Quiz Nhập môn CNTT đầu tiên", "text": "Đến lớp đúng giờ, ngồi vào bàn để bắt đầu quiz Nhập môn Công nghệ Thông tin.", "kind": "class_started", "course": "INTRO_IT", "available_day": 3},
+	{"id": "w1_d0_class", "day": 0, "title": "Tiết Thể dục đầu tiên", "text": "Vào Nhà Thể dục trong tiết Thể dục 1, Thứ Hai 08:20–11:50.", "kind": "scheduled_module", "module": "nha_the_duc.gd", "course": "Thể dục 1", "place": "NHÀ THỂ DỤC", "deadline_minute": 710.0},
+	{"id": "w1_d0_library", "day": 0, "title": "Làm quen thư viện", "text": "Ghé thư viện trong ngày.", "kind": "enter_module", "module": "thu_vien.gd", "deadline_minute": 1020.0},
+	{"id": "w1_d1_class", "day": 1, "title": "Thực hành Vi tích phân", "text": "Đến B4.2 và ngồi vào bàn đúng ca Thực hành Vi tích phân, Thứ Ba 09:45–11:50.", "kind": "class_started", "course": "VTP1_PRACTICAL", "session_start": 585, "deadline_minute": 710.0},
+	{"id": "w1_d1_canteen", "day": 1, "title": "Nghỉ trưa ở căn tin", "text": "Ghé căn tin sau buổi thực hành.", "kind": "enter_module", "module": "canteen.gd", "deadline_minute": 1020.0},
+	{"id": "w1_d2_class", "day": 2, "title": "Nhập môn CNTT ở Tòa D", "text": "Đến Tòa D và ngồi vào bàn đúng tiết Nhập môn CNTT thực hành, Thứ Tư 14:55–17:00.", "kind": "class_started", "course": "INTRO_IT", "session_start": 895, "deadline_minute": 1020.0},
+	{"id": "w1_d2_library", "day": 2, "title": "Ghé thư viện", "text": "Đến thư viện sau giờ học.", "kind": "enter_module", "module": "thu_vien.gd", "deadline_minute": 1020.0},
+	{"id": "w1_d3_class", "day": 3, "title": "Nhập môn CNTT ở Tòa E", "text": "Đến Tòa E và ngồi vào bàn đúng tiết lý thuyết Nhập môn CNTT, Thứ Năm 12:40–16:10.", "kind": "class_started", "course": "INTRO_IT", "session_start": 760, "deadline_minute": 970.0},
+	{"id": "w1_d3_canteen", "day": 3, "title": "Nạp năng lượng ở căn tin", "text": "Ghé căn tin trước khi kết thúc ngày.", "kind": "enter_module", "module": "canteen.gd", "deadline_minute": 1020.0},
+	{"id": "w1_d4_hall", "day": 4, "title": "Tham gia buổi tuyên truyền", "text": "Sau ca học sáng, vào Hội trường B và ngồi nghe 30 giây. +1 ĐRL.", "kind": "hall_sit", "after_minute": 710.0, "deadline_minute": 1020.0, "seconds": 30.0, "drl_reward": 1},
+	{"id": "w1_d4_mc", "day": 4, "title": "Nghe thông báo ở Hội trường B", "text": "Đến gần MC trên sân khấu, nhấn E để nghe thông báo. +1 ĐRL.", "kind": "hall_mc_talk", "deadline_minute": 1020.0, "drl_reward": 1},
+	{"id": "w1_d5_koi", "day": 5, "title": "Thử thách cá koi vàng", "text": "Ngày nghỉ: ra hồ sinh viên và câu được cá koi vàng. +2 ĐRL.", "kind": "rare_fish_caught", "deadline_minute": 1020.0, "drl_reward": 2},
+	{"id": "w1_d5_book", "day": 5, "title": "Đổi không khí cuối tuần", "text": "Ghé căn tin gặp gỡ mọi người.", "kind": "enter_module", "module": "canteen.gd", "deadline_minute": 1020.0},
+	{"id": "w1_d6_gift", "day": 6, "title": "Món quà cho bác bảo vệ", "text": "Tặng bác bảo vệ một con cá bạn câu được. Bác sẽ thả nó lại hồ; +2 ĐRL.", "kind": "fish_gift_guard", "deadline_minute": 1020.0, "drl_reward": 2},
+	{"id": "w1_d6_hall", "day": 6, "title": "Nghe chuyện ở Hội trường B", "text": "Ghé Hội trường B và nghe MC chia sẻ một câu chuyện. +1 ĐRL.", "kind": "hall_mc_talk", "deadline_minute": 1020.0, "drl_reward": 1},
 	{"day": 13, "title": "Bài tập đầu tiên", "text": "Mở sổ tay bằng Tab → B và hoàn thành bài tập CSLT.", "kind": "homework_completed", "course": "CSLT"},
 	{"day": 34, "title": "Chuẩn bị giữa kỳ", "text": "Tự học 2 giờ trong game ở thư viện để tăng GPA và nhận ĐRL.", "kind": "library_study", "minutes": 120.0},
 	{"day": 42, "title": "Ôn tập lần cuối", "text": "Tự học thêm 2 giờ trong game ở thư viện trước tuần thi.", "kind": "library_study", "minutes": 120.0},
@@ -173,6 +185,16 @@ const STORY_OBJECTIVES: Array[Dictionary] = [
 	{"day": 105, "title": "Học phí cuối kỳ", "text": "Đọc kỹ thông báo và chọn cách xử lý học phí cuối kỳ.", "kind": "tuition_resolved"},
 	{"day": 108, "title": "Ôn CSLT cuối kỳ", "text": "Tự học thêm 2 giờ trong game ở thư viện để củng cố kiến thức.", "kind": "library_study", "minutes": 120.0},
 	{"day": 114, "title": "Thi cuối kỳ Vi tích phân", "text": "Hoàn thành lượt thi cuối kỳ Vi tích phân.", "kind": "exam_completed", "exam": "VTP1_final", "deadline_week": 17},
+]
+
+# Hai hoạt động phụ xoay vòng mỗi ngày để người chơi khám phá các tính năng ngoài lớp học.
+const DAILY_SIDE_ACTIVITIES: Array[Dictionary] = [
+	{"id": "soccer_kicks", "title": "Tập sút bóng", "text": "Sút bóng đá 5 lần ở Nhà Thể dục.", "kind": "progress_counter", "feature": "/scripts/maps/nha_the_duc.gd", "counter": "soccer_kicks_total", "target": 5, "drl_reward": 1},
+	{"id": "rasengan_casts", "title": "Luyện Rasengan", "text": "Thi triển Rasengan 2 lần gần NPC.", "kind": "progress_counter", "feature": "/scripts/features/rasengan.gd", "counter": "cast_total", "target": 2},
+	{"id": "chidori_casts", "title": "Luyện Chidori", "text": "Thi triển Chidori 3 lần gần NPC.", "kind": "progress_counter", "feature": "/scripts/features/chidori.gd", "counter": "cast_total", "target": 3},
+	{"id": "talk_guard", "title": "Thăm hỏi bác bảo vệ", "text": "Nói chuyện với bác bảo vệ.", "kind": "progress_counter", "feature": "/scripts/features/character.gd", "counter": "talked_to_guard_total", "target": 1, "drl_reward": 1},
+	{"id": "talk_cleaner", "title": "Gặp cô lao công", "text": "Nói chuyện với cô lao công.", "kind": "progress_counter", "feature": "/scripts/features/character.gd", "counter": "talked_to_cleaner_total", "target": 1, "drl_reward": 1},
+	{"id": "piano_listen", "title": "Thư giãn cùng tiếng đàn", "text": "Vào Nhà Điều hành và nghe piano 30 giây.", "kind": "progress_counter", "feature": "/scripts/maps/nha_dieu_hanh.gd", "counter": "piano_listen_total", "target": 30, "drl_reward": 1},
 ]
 
 # ---------- BIẾN TRẠNG THÁI ----------
@@ -197,11 +219,17 @@ var _objective_layer: CanvasLayer
 var _objective_panel: PanelContainer
 var _objective_title: Label
 var _objective_text: Label
+var _objective_detail: Label
+var _objective_toggle_hint: Label
 var _objective_queue: Array[Dictionary] = []
 var _unlocked_objectives: Dictionary = {}
 var _objective_feedback := ""
 var _objective_feedback_time := 0.0
 var _objective_display_cache := ""
+var _objective_hud_expanded := false
+
+func get_week_one_quest_version() -> int:
+	return WEEK_ONE_QUEST_VERSION
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -238,6 +266,11 @@ func _process(delta: float) -> void:
 		_show_story(game.day)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_O:
+		_objective_hud_expanded = not _objective_hud_expanded
+		_refresh_objective_ui()
+		get_viewport().set_input_as_handled()
+		return
 	if not _visible:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -300,17 +333,43 @@ func _close() -> void:
 
 # ---------- TUYẾN NHIỆM VỤ / EVENT ----------
 func _update_objectives(delta: float) -> void:
-	for objective in STORY_OBJECTIVES:
+	for previous in _objective_queue:
+		if int(previous.get("day", -1)) < game.day and str(previous.get("status", "")) == "active":
+			previous["status"] = "superseded"
+	var todays_objectives: Array[Dictionary] = []
+	for story_objective in STORY_OBJECTIVES:
+		if int(story_objective.get("day", -1)) == game.day:
+			todays_objectives.append(story_objective)
+	for slot in 2:
+		var activity_index := posmod(game.day + slot * 3, DAILY_SIDE_ACTIVITIES.size())
+		var daily_activity: Dictionary = DAILY_SIDE_ACTIVITIES[activity_index].duplicate(true)
+		daily_activity["id"] = "daily_%d_%s" % [game.day, str(daily_activity.get("id", "activity"))]
+		daily_activity["day"] = game.day
+		todays_objectives.append(daily_activity)
+	for objective in todays_objectives:
 		var event_day := int(objective.get("day", -1))
-		var event_key := str(event_day)
+		var event_key := str(objective.get("id", str(event_day)))
 		if event_day == game.day and not _unlocked_objectives.has(event_key):
-			for previous in _objective_queue:
-				if str(previous.get("status", "")) == "active":
-					previous["status"] = "superseded"
 			var unlocked: Dictionary = objective.duplicate(true)
 			unlocked["status"] = "active"
-			if str(unlocked.get("kind", "")) == "library_study":
-				unlocked["baseline_study"] = _total_library_study_minutes()
+			match str(unlocked.get("kind", "")):
+				"library_study":
+					unlocked["baseline_study"] = _total_library_study_minutes()
+				"hall_sit":
+					unlocked["progress_seconds"] = 0.0
+				"rare_fish_caught":
+					var rare_fishing := _find_fishing_feature()
+					unlocked["baseline_rare"] = int(rare_fishing.get("rare_caught_total")) if rare_fishing != null else 0
+				"fish_gift_guard":
+					var gift_fishing := _find_fishing_feature()
+					unlocked["baseline_gifts"] = int(gift_fishing.get("gifted_fish_total")) if gift_fishing != null else 0
+				"hall_mc_talk":
+					var hall_mc := _find_map_feature("hoitruongB.gd")
+					unlocked["baseline_mc_talks"] = int(hall_mc.get("mc_talk_total")) if hall_mc != null else 0
+				"progress_counter":
+					var counter_feature := _find_feature_with_script(str(unlocked.get("feature", "")))
+					unlocked["baseline_count"] = int(counter_feature.get(str(unlocked.get("counter", "")))) if counter_feature != null else 0
+					unlocked["progress_count"] = 0
 			_objective_queue.append(unlocked)
 			_unlocked_objectives[event_key] = true
 			_objective_layer.visible = true
@@ -320,23 +379,42 @@ func _update_objectives(delta: float) -> void:
 	for objective in _objective_queue:
 		if str(objective.get("status", "")) != "active":
 			continue
+		if str(objective.get("kind", "")) == "progress_counter":
+			var progress_feature := _find_feature_with_script(str(objective.get("feature", "")))
+			if progress_feature != null:
+				var observed_count := int(progress_feature.get(str(objective.get("counter", "")))) - int(objective.get("baseline_count", 0))
+				objective["progress_count"] = maxi(int(objective.get("progress_count", 0)), observed_count)
+		if str(objective.get("kind", "")) == "hall_sit" and not get_tree().paused and game.day == int(objective.get("day", -1)) and game.game_min >= float(objective.get("after_minute", 0.0)):
+			var hall := _find_map_feature("hoitruongB.gd")
+			if hall != null and bool(hall.get("inside")) and int(hall.get("seat_idx")) >= 0:
+				objective["progress_seconds"] = float(objective.get("progress_seconds", 0.0)) + delta
+		if _is_objective_complete(objective):
+			objective["status"] = "complete"
+			var drl_reward := int(objective.get("drl_reward", 0))
+			if drl_reward > 0 and game.stats != null:
+				game.stats.add_drl(drl_reward, "Nhiệm vụ tuần 1: " + str(objective.get("title", "")))
+			_objective_feedback = "✓ Hoàn thành: " + str(objective.get("title", ""))
+			if drl_reward > 0:
+				_objective_feedback += " · +%d ĐRL" % drl_reward
+			_objective_feedback_time = 3.2
+			continue
 		var deadline := int(objective.get("deadline_week", 0))
-		if deadline > 0 and Schedule.week_no(game.day) > deadline:
+		var objective_day := int(objective.get("day", -1))
+		var deadline_minute := float(objective.get("deadline_minute", -1.0))
+		var day_expired: bool = deadline_minute >= 0.0 and objective_day >= 0 and (game.day > objective_day or (game.day == objective_day and game.game_min >= deadline_minute))
+		if (deadline > 0 and Schedule.week_no(game.day) > deadline) or day_expired:
 			objective["status"] = "expired"
 			_objective_feedback = "Sự kiện đã qua: " + str(objective.get("title", ""))
 			_objective_feedback_time = 3.0
-		elif _is_objective_complete(objective):
-			objective["status"] = "complete"
-			_objective_feedback = "✓ Hoàn thành: " + str(objective.get("title", ""))
-			_objective_feedback_time = 2.6
 	_refresh_objective_ui()
 
 
-func _current_objective() -> Dictionary:
+func _current_objectives() -> Array[Dictionary]:
+	var current: Array[Dictionary] = []
 	for objective in _objective_queue:
-		if str(objective.get("status", "")) == "active":
-			return objective
-	return {}
+		if str(objective.get("status", "")) in ["active", "complete", "expired"] and int(objective.get("day", -1)) == game.day:
+			current.append(objective)
+	return current
 
 
 func _is_objective_complete(objective: Dictionary) -> bool:
@@ -345,6 +423,9 @@ func _is_objective_complete(objective: Dictionary) -> bool:
 		"enter_module":
 			var module := _find_map_feature(str(objective.get("module", "")))
 			return module != null and bool(module.get("inside"))
+		"scheduled_module":
+			var scheduled_module := _find_map_feature(str(objective.get("module", "")))
+			return scheduled_module != null and bool(scheduled_module.get("inside")) and _scheduled_course_active(str(objective.get("course", "")), str(objective.get("place", "")))
 		"borrow_book":
 			var library := _find_map_feature("thu_vien.gd")
 			return library != null and not str(library.get("_borrowed")).is_empty()
@@ -357,9 +438,22 @@ func _is_objective_complete(objective: Dictionary) -> bool:
 				return false
 			for session_id in sessions:
 				var fields := str(session_id).split(":")
-				if fields.size() >= 2 and int(fields[0]) >= int(objective.get("available_day", objective.get("day", 0))) and fields[1].contains(str(objective.get("course", ""))):
+				if fields.size() >= 3 and int(fields[0]) == int(objective.get("day", -1)) and fields[1] == str(objective.get("course", "")) and int(fields[2]) == int(objective.get("session_start", -1)):
 					return true
 			return false
+		"hall_sit":
+			return float(objective.get("progress_seconds", 0.0)) >= float(objective.get("seconds", 30.0))
+		"hall_mc_talk":
+			var hall_mc := _find_map_feature("hoitruongB.gd")
+			return hall_mc != null and int(hall_mc.get("mc_talk_total")) > int(objective.get("baseline_mc_talks", 0))
+		"progress_counter":
+			return int(objective.get("progress_count", 0)) >= int(objective.get("target", 1))
+		"rare_fish_caught":
+			var fishing := _find_fishing_feature()
+			return fishing != null and int(fishing.get("rare_caught_total")) > int(objective.get("baseline_rare", 0))
+		"fish_gift_guard":
+			var fishing := _find_fishing_feature()
+			return fishing != null and int(fishing.get("gifted_fish_total")) > int(objective.get("baseline_gifts", 0))
 		"homework_completed":
 			var classes := _find_feature_with_script("/scripts/features/class_attendance.gd")
 			if classes == null or not classes.has_method("get_homework_assignments"):
@@ -382,6 +476,82 @@ func _is_objective_complete(objective: Dictionary) -> bool:
 		"tuition_resolved":
 			return game.stats != null and bool(game.stats.get("final_tuition_resolved"))
 	return false
+
+func _scheduled_course_active(course_name: String, place: String) -> bool:
+	var weekday := Schedule.weekday(game.day) + 2
+	for course_value in Schedule.courses_on(weekday):
+		if typeof(course_value) != TYPE_ARRAY:
+			continue
+		var course: Array = course_value
+		if course.size() < 5 or str(course[0]) != course_name or str(course[4]) != place:
+			continue
+		var span := Schedule.time_range(str(course[1]), str(course[3]))
+		if game.game_min >= float(span[0]) and game.game_min < float(span[1]):
+			return true
+	return false
+
+func _find_fishing_feature() -> Node:
+	return _find_feature_with_script("/scripts/features/fishing.gd")
+
+func _objective_body(objective: Dictionary) -> String:
+	var kind := str(objective.get("kind", ""))
+	if kind == "hall_sit":
+		var remaining := maxi(ceili(float(objective.get("seconds", 30.0)) - float(objective.get("progress_seconds", 0.0))), 0)
+		return "%s · Còn %d giây ngồi yên." % [str(objective.get("text", "")), remaining]
+	if kind == "rare_fish_caught":
+		var fishing := _find_fishing_feature()
+		var caught := maxi(int(fishing.get("rare_caught_total")) - int(objective.get("baseline_rare", 0)), 0) if fishing != null else 0
+		return "%s · Cá koi mới câu: %d/1." % [str(objective.get("text", "")), caught]
+	if kind == "fish_gift_guard":
+		var fishing := _find_fishing_feature()
+		return "%s · Cá đang có: %d." % [str(objective.get("text", "")), _fish_inventory_count(fishing)]
+	return str(objective.get("text", ""))
+
+func _fish_inventory_count(fishing: Node) -> int:
+	if fishing == null:
+		return 0
+	var counts: Variant = fishing.get("counts")
+	var items: Variant = fishing.get("ITEMS")
+	if not counts is Dictionary or not items is Array:
+		return 0
+	var total := 0
+	for item in items:
+		if int(item.get("kind", 1)) == 0:
+			total += int(counts.get(str(item.get("name", "")), 0))
+	return total
+
+func wants_fish_donation() -> bool:
+	for objective in _current_objectives():
+		if str(objective.get("status", "")) == "active" and str(objective.get("kind", "")) == "fish_gift_guard":
+			return true
+	return false
+
+func migrate_week_one_objectives(saved_version: int) -> void:
+	if saved_version >= WEEK_ONE_QUEST_VERSION:
+		return
+	var kept: Array[Dictionary] = []
+	for objective in _objective_queue:
+		if int(objective.get("day", -1)) > 6:
+			kept.append(objective)
+	_objective_queue = kept
+	for key in _unlocked_objectives.keys():
+		if str(key).begins_with("w1_d") or str(key) in ["0", "1", "2", "3", "4", "5", "6"]:
+			_unlocked_objectives.erase(key)
+	if game.day > 6:
+		for objective in STORY_OBJECTIVES:
+			if int(objective.get("day", -1)) <= 6:
+				_unlocked_objectives[str(objective.get("id", str(objective.get("day", -1))))] = true
+
+
+func restore_objective_progress() -> void:
+	for objective in _objective_queue:
+		if str(objective.get("kind", "")) != "progress_counter":
+			continue
+		var counter_feature := _find_feature_with_script(str(objective.get("feature", "")))
+		if counter_feature == null:
+			continue
+		var current_count := int(counter_feature.get(str(objective.get("counter", ""))))
+		objective["baseline_count"] = current_count - int(objective.get("progress_count", 0))
 
 
 func _find_map_feature(filename: String) -> Node:
@@ -419,15 +589,18 @@ func _build_objective_ui() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_objective_layer.add_child(root)
 	_objective_panel = PanelContainer.new()
-	_objective_panel.position = Vector2(118.0, 5.0)
-	_objective_panel.size = Vector2(250.0, 42.0)
-	_objective_panel.custom_minimum_size = Vector2(250.0, 42.0)
+	_objective_panel.anchor_left = 0.0
+	_objective_panel.anchor_right = 0.0
+	_objective_panel.offset_left = 6.0
+	_objective_panel.offset_right = 114.0
+	_objective_panel.offset_top = 39.0
+	_objective_panel.offset_bottom = 55.0
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.035, 0.075, 0.14, 0.94)
 	style.border_color = Color("75c8ff")
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(4)
-	style.set_content_margin_all(4)
+	style.set_content_margin_all(3)
 	_objective_panel.add_theme_stylebox_override("panel", style)
 	_objective_panel.visible = false
 	root.add_child(_objective_panel)
@@ -435,45 +608,130 @@ func _build_objective_ui() -> void:
 	theme.default_font = game.font
 	_objective_panel.theme = theme
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 1)
+	column.add_theme_constant_override("separation", 3)
 	_objective_panel.add_child(column)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 7)
+	column.add_child(row)
 	_objective_title = Label.new()
-	_objective_title.add_theme_font_size_override("font_size", 7)
+	_objective_title.add_theme_font_size_override("font_size", 5)
 	_objective_title.add_theme_color_override("font_color", Color("ffd23f"))
-	column.add_child(_objective_title)
+	row.add_child(_objective_title)
 	_objective_text = Label.new()
-	_objective_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_objective_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_objective_text.add_theme_font_size_override("font_size", 8)
+	_objective_text.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_objective_text.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_objective_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_objective_text.add_theme_font_size_override("font_size", 5)
 	_objective_text.add_theme_color_override("font_color", Color("f4f7ff"))
-	column.add_child(_objective_text)
+	row.add_child(_objective_text)
+	_objective_toggle_hint = Label.new()
+	_objective_toggle_hint.add_theme_font_size_override("font_size", 5)
+	_objective_toggle_hint.add_theme_color_override("font_color", Color("a9b8cd"))
+	row.add_child(_objective_toggle_hint)
+	_objective_detail = Label.new()
+	_objective_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_objective_detail.add_theme_font_size_override("font_size", 8)
+	_objective_detail.add_theme_color_override("font_color", Color("f4f7ff"))
+	_objective_detail.visible = false
+	column.add_child(_objective_detail)
 
 
 func _refresh_objective_ui() -> void:
 	if _objective_layer == null:
 		return
-	var current := _current_objective()
-	var shown := true
+	var current := _current_objectives()
+	var shown := not current.is_empty() or _objective_feedback_time > 0.0
 	var title := ""
 	var body := ""
+	var detail := ""
 	var text_color := Color("f4f7ff")
+	var complete_count := 0
+	var resolved_count := 0
+	var active_objective: Dictionary = {}
+	var detail_lines: Array[String] = []
+	var activity_title := "HOẠT ĐỘNG HẰNG NGÀY" if _objective_hud_expanded else "HOẠT ĐỘNG"
+	for objective in current:
+		var status := str(objective.get("status", ""))
+		if status == "complete":
+			complete_count += 1
+			resolved_count += 1
+		elif status == "expired":
+			resolved_count += 1
+		if status == "complete":
+			detail_lines.append("✓ %s — %s · Đã hoàn thành" % [str(objective.get("title", "")), _objective_body(objective)])
+		elif status == "expired":
+			detail_lines.append("× %s — %s · Đã hết hạn" % [str(objective.get("title", "")), _objective_body(objective)])
+		else:
+			detail_lines.append("› %s — %s" % [str(objective.get("title", "")), _objective_body(objective)])
+		if status == "active" and active_objective.is_empty():
+			active_objective = objective
+	detail = "\n".join(detail_lines)
 	if _objective_feedback_time > 0.0:
-		title = "SỰ KIỆN CỐT TRUYỆN"
-		body = _objective_feedback
+		title = activity_title
+		body = _objective_feedback if _objective_hud_expanded else "✓"
 		text_color = Color("8ff0ad") if _objective_feedback.begins_with("✓") else Color("ffd23f")
 	elif not current.is_empty():
-		title = "MỤC TIÊU · " + str(current.get("title", ""))
-		body = str(current.get("text", ""))
-	else:
-		shown = false
-	var display_key := "%s|%s|%s|%s" % [str(shown), title, body, text_color.to_html(true)]
+		if active_objective.is_empty():
+			if complete_count == current.size():
+				title = activity_title
+				body = "Hoàn tất %d/%d" % [complete_count, current.size()] if _objective_hud_expanded else "%d/%d" % [complete_count, current.size()]
+				text_color = Color("8ff0ad")
+			else:
+				title = activity_title
+				body = "Đã qua · %d/%d xong" % [complete_count, current.size()] if _objective_hud_expanded else "%d/%d" % [resolved_count, current.size()]
+		else:
+			title = activity_title
+			body = "%d/%d · %s" % [resolved_count + 1, current.size(), str(active_objective.get("title", ""))] if _objective_hud_expanded else "%d/%d" % [resolved_count + 1, current.size()]
+	var should_show := shown
+	var display_key := "%s|%s|%s|%s|%s|%s" % [str(should_show), str(_objective_hud_expanded), title, body, detail, text_color.to_html(true)]
 	if display_key == _objective_display_cache:
 		return
 	_objective_display_cache = display_key
-	_objective_panel.visible = shown
+	_objective_panel.visible = should_show
 	_objective_title.text = title
 	_objective_text.text = body
 	_objective_text.add_theme_color_override("font_color", text_color)
+	_objective_detail.text = detail
+	_objective_detail.visible = _objective_hud_expanded and not detail.is_empty()
+	_objective_detail.custom_minimum_size = Vector2(0.0, float(current.size()) * 34.0 if _objective_hud_expanded else 0.0)
+	_objective_toggle_hint.text = "O -" if _objective_hud_expanded else "O +"
+	_objective_title.add_theme_font_size_override("font_size", 8 if _objective_hud_expanded else 5)
+	_objective_text.add_theme_font_size_override("font_size", 9 if _objective_hud_expanded else 5)
+	_objective_toggle_hint.add_theme_font_size_override("font_size", 7 if _objective_hud_expanded else 5)
+	_objective_panel.anchor_left = 0.08 if _objective_hud_expanded else 0.0
+	_objective_panel.anchor_right = 0.92 if _objective_hud_expanded else 0.0
+	_objective_panel.offset_left = 0.0 if _objective_hud_expanded else 6.0
+	_objective_panel.offset_right = 0.0 if _objective_hud_expanded else 114.0
+	_objective_panel.offset_top = 6.0 if _objective_hud_expanded else 39.0
+	_objective_panel.offset_bottom = 48.0 + float(current.size()) * 34.0 if _objective_hud_expanded else 55.0
+
+
+func _objective_one_line(objective: Dictionary) -> String:
+	var kind := str(objective.get("kind", ""))
+	match kind:
+		"scheduled_module":
+			return "%s · Vào đúng tiết ở Nhà Thể dục." % str(objective.get("title", ""))
+		"class_started":
+			return "%s · Đến đúng phòng và ngồi vào bàn đúng giờ." % str(objective.get("title", ""))
+		"enter_module":
+			var destination := "thư viện" if str(objective.get("module", "")) == "thu_vien.gd" else "căn tin"
+			return "%s · Ghé %s trong ngày." % [str(objective.get("title", "")), destination]
+		"hall_sit":
+			var remaining := maxi(ceili(float(objective.get("seconds", 30.0)) - float(objective.get("progress_seconds", 0.0))), 0)
+			return "Ngồi nghe tuyên truyền ở Hội trường B · còn %d giây." % remaining
+		"hall_mc_talk":
+			return "Nghe MC ở Hội trường B · nhấn E gần sân khấu."
+		"rare_fish_caught":
+			var fishing := _find_fishing_feature()
+			var caught := maxi(int(fishing.get("rare_caught_total")) - int(objective.get("baseline_rare", 0)), 0) if fishing != null else 0
+			return "Câu cá koi vàng · %d/1." % caught
+		"fish_gift_guard":
+			var fishing := _find_fishing_feature()
+			return "Tặng cá cho bác bảo vệ · cá trong túi: %d." % _fish_inventory_count(fishing)
+		"progress_counter":
+			var count := int(objective.get("progress_count", 0))
+			return "%s · %d/%d." % [str(objective.get("text", "")), count, int(objective.get("target", 1))]
+	return str(objective.get("title", "")) + " · " + str(objective.get("text", ""))
 
 # ---------- TYPEWRITER TICK SOUND ----------
 func _setup_tick() -> void:

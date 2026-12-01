@@ -57,6 +57,8 @@ const ROLE_NPCS := {
 
 
 var _npcs: Array = []
+var talked_to_guard_total := 0
+var talked_to_cleaner_total := 0
 
 # ---------- Vẽ: gọi các hàm vẽ có sẵn của game ----------
 # _cv = null: vẽ lên thế giới (game). Khác null: vẽ lên canvas của phòng học (draw_teacher_indoor).
@@ -169,6 +171,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	var n: Variant = role_npc_near()
 	if n == null:
 		return
+	if str(n.role) == "bao_ve":
+		talked_to_guard_total += 1
+	elif str(n.role) == "lao_cong":
+		talked_to_cleaner_total += 1
+	if str(n.role) == "bao_ve" and _try_fish_gift_to_guard(n):
+		get_viewport().set_input_as_handled()
+		return
 	var exam := Schedule.exam_for_teacher(str(n.role))
 	if not exam.is_empty():
 		var subject_code := str(exam.get("subject_code", ""))
@@ -230,6 +239,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	n.dir = Vector2.ZERO
 	n.face = role_face(game.player - n.pos)
 	get_viewport().set_input_as_handled()
+
+func _try_fish_gift_to_guard(n: Dictionary) -> bool:
+	var story: Node = null
+	for feature in game.features:
+		var attached_script: Variant = feature.get_script()
+		if attached_script is Script and str(attached_script.resource_path).ends_with("/scripts/features/daily_story.gd"):
+			story = feature
+			break
+	if story == null or not story.has_method("wants_fish_donation") or not bool(story.call("wants_fish_donation")):
+		return false
+	for feature in game.features:
+		if not feature.has_method("give_fish_to_guard"):
+			continue
+		var fish_name := str(feature.call("give_fish_to_guard"))
+		n.say = "Câu được con nào chưa? Bác thích cá rô phi lắm." if fish_name.is_empty() else "Cảm ơn con %s nhé! Bác sẽ đem thả lại hồ." % fish_name
+		n.say_t = ROLE_SAY_TIME
+		n.talk = ROLE_SAY_TIME
+		n.dir = Vector2.ZERO
+		n.face = role_face(game.player - n.pos)
+		return true
+	return false
 
 # Vẽ lên thế giới (sau khi game đã vẽ cây, người, đèn, ghế). Để NPC không đè lên vật đứng TRƯỚC mặt nó,
 # ta xếp NPC cùng các vật ở gần theo y rồi vẽ lại các vật đó đúng thứ tự (cùng hàm vẽ của game, nên giống hệt).

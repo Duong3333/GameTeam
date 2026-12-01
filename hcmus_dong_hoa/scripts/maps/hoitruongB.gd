@@ -29,6 +29,7 @@ var moving := false
 var seat_idx := -1                 # >= 0: đang ngồi ở ghế thứ seat_idx (chỉ số trong student_seats())
 var sit_target := -1               # ghế trống gần nhất có thể ngồi (-1 = không có)
 var mc_line := 0
+var mc_talk_total := 0
 var time := 0.0
 var _layer: CanvasLayer
 var _canvas: HallCanvas
@@ -56,7 +57,7 @@ const PODIUM := Rect2(300.0, 374.0, 36.0, 36.0)   # bục ở chỗ MC đứng (
 const FLOWER := Rect2(452.0, 366.0, 28.0, 44.0) # lẵng hoa hướng dương
 const SPEAKER_L := Rect2(34.0, 388.0, 22.0, 22.0)
 const SPEAKER_R := Rect2(504.0, 388.0, 22.0, 22.0)
-var MC_LINES := ["Thân chào các bạn tân sinh viên K26!", "Khoa Công nghệ Thông tin chào đón các bạn!", "Giơ hộp quà lên chụp ảnh nào!", "Cười lên, 1 - 2 - 3!"]
+var MC_LINES := ["Cùng giữ khuôn viên sạch đẹp: hãy bỏ rác đúng nơi quy định nhé!", "An toàn giao thông bắt đầu từ việc đội mũ bảo hiểm và đi đúng làn đường.", "Hãy tiết kiệm điện, nước và nhắc nhau bảo vệ môi trường học tập.", "Nếu thấy bạn gặp khó khăn, đừng ngại hỏi thăm hoặc báo với thầy cô."]
 
 # Hàm băm cố định theo toạ độ: dùng chung cho vẽ và cho logic ghế trống (để hai bên luôn khớp nhau).
 static func hash_at(a: float, b: float, salt: float = 0.0) -> int:
@@ -256,6 +257,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				finish()
 			elif pos.distance_to(MC_POS) < 60.0:
 				mc_line = (mc_line + 1) % MC_LINES.size()
+				mc_talk_total += 1
 				_canvas.queue_redraw()
 		get_viewport().set_input_as_handled()
 	elif not game.is_busy() and _near_door_outside():
