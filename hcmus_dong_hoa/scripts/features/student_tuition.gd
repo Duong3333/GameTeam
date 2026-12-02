@@ -153,19 +153,31 @@ func _on_defer_pressed() -> void:
 		return
 	if selected_stage == MIDTERM_STAGE:
 		_close_modal()
-		_show_menu_notice("ĐÃ DỜI HỌC PHÍ", "100k sẽ được cộng vào khoản phải đóng cuối kỳ.\nNhấn Tab rồi B để xem chi tiết.")
+		_show_menu_notice("ĐÃ DỜI HỌC PHÍ", "100k sẽ được cộng vào khoản phải đóng cuối kỳ.\nNhấn Tab rồi G để xem chi tiết.")
 
 func _on_student_expelled() -> void:
 	_stage = "expelled"
 	super.begin()
 	_root.visible = true
 	get_tree().paused = true
-	_title_label.text = "BUỘC THÔI HỌC"
-	_details_label.text = "Bạn đã chọn không đóng học phí cuối kỳ.\nKhông thể tiếp tục học kỳ này."
+	_panel.position = Vector2(36, 26)
+	_panel.size = Vector2(408, 218)
+	_title_label.position = Vector2(16, 10)
+	_title_label.size = Vector2(376, 24)
+	_title_label.text = "BAD ENDING · BUỘC THÔI HỌC"
+	_title_label.add_theme_color_override("font_color", Color("ff8b8b"))
+	var gpa_v := float(game.stats.get("gpa")) if game.stats != null else 0.0
+	var drl_v := int(game.stats.get("drl")) if game.stats != null else 0
+	_details_label.position = Vector2(18, 38)
+	_details_label.size = Vector2(372, 100)
+	_details_label.text = "Bạn đã không đóng đủ học phí đúng hạn và buộc phải dừng việc học tại HCMUS.\nGPA: %.2f/4.0   ·   Điểm rèn luyện: %d/100\n\nCảm ơn bạn đã trải nghiệm Daily US — HCMUS Đông Hòa!\nHẹn gặp lại bạn ở một học kỳ mới." % [gpa_v, drl_v]
+	_balance_label.position = Vector2(18, 146)
+	_balance_label.size = Vector2(372, 18)
 	_balance_label.text = "Học phí còn nợ: %s" % game.stats.money_compact_text(_amount)
 	_balance_label.add_theme_color_override("font_color", Color("ff9c8b"))
 	_pay_button.hide()
 	_defer_button.hide()
+	_exit_button.position = Vector2(119, 174)
 	_exit_button.show()
 	_exit_button.grab_focus()
 
@@ -178,7 +190,7 @@ func _go_to_main_menu() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _stage == "expelled" and event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ESCAPE:
+		if event.keycode == KEY_ESCAPE or event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
 			_go_to_main_menu()
 			get_viewport().set_input_as_handled()
 

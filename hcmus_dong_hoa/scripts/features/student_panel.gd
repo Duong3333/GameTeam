@@ -263,7 +263,8 @@ func _draw_notice() -> void:
 	for line in body_lines:
 		write(Vector2(90, body_y), line, WHITE, 300.0, HORIZONTAL_ALIGNMENT_CENTER, 8)
 		body_y += 12.0
-	write(Vector2(90, 171), "Tab → B để xem lại trong Menu", GRAY, 300.0, HORIZONTAL_ALIGNMENT_CENTER, 7)
+	var hint_text := "Tab → G để xem lại trong Menu" if notice_title.contains("HỌC PHÍ") else "Tab → B để xem lại trong Menu"
+	write(Vector2(90, 171), hint_text, GRAY, 300.0, HORIZONTAL_ALIGNMENT_CENTER, 7)
 
 # Thanh lich hoc ky: moi o la 1 tuan. Vang cam = giua ky, do = cuoi ky, khung trang = tuan hien tai.
 func paint_calendar(y: float, week: int) -> void:

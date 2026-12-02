@@ -35,7 +35,7 @@ const CART_BOX := Rect2(404, 214, 34, 22)        # xe đẩy sách góc dưới 
 const LIBRARIAN_FEET := Vector2(330, 224)        # cô thủ thư đứng sau quầy
 const DESK_ZONE := Rect2(284, 196, 118, 62)      # vùng đứng quanh quầy để nói chuyện với cô thủ thư
 
-const WALK_SPEED := 70.0
+const WALK_SPEED := 95.0
 const RUN_MULT := 1.6
 const TOAST_TIME := 2.6
 
@@ -56,7 +56,7 @@ const OPEN_HOURS := [[420, 720], [780, 1020]]   # 07:00-12:00 và 13:00-17:00
 const CLOSED_WEEKDAY := 6                       # Chủ nhật
 
 # ---------- Thông số học tập & nhiệm vụ ----------
-const STUDY_TIME_MULT := 4.0
+const STUDY_TIME_MULT := 16.0
 const STUDY_STEP_MIN := 30.0
 const STUDY_GPA_STEP := 0.01
 const STUDY_GPA_DAILY_CAP := 0.12
@@ -1295,7 +1295,7 @@ func _paint_choice(p: Node2D) -> void:
 	var lib_text := "[1] Thư viện (đang mở)" if open else "[1] Thư viện (đóng cửa)"
 	p.draw_string(p.font, Vector2(114, 124), lib_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE if open else Color(1, 1, 1, 0.55))
 	p.draw_string(p.font, Vector2(114, 140), "[2] Phòng học", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
-	p.draw_string(p.font, Vector2(114, 156), "[Esc] Hủy", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 1, 1, 0.65))
+	p.draw_string(p.font, Vector2(114, 156), "[E] Hủy", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 1, 1, 0.65))
 	if _choice_msg != "":
 		p.draw_string(p.font, Vector2(112, 172), _choice_msg, HORIZONTAL_ALIGNMENT_LEFT, 262.0, 8, Color("ff9b9b"))
 

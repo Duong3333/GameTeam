@@ -12,6 +12,7 @@ const ROLE_TALK_RANGE := 30.0
 const ROLE_SPEED := 20.0
 const ROLE_WALK_RADIUS := 36.0
 const BAO_VE_WALK_RADIUS := 22.0
+const GIU_XE_WALK_RADIUS := 36.0
 const ROLE_SAY_TIME := 4.5
 const Schedule := preload("res://scripts/features/schedule_data.gd")
 
@@ -46,7 +47,7 @@ const ROLE_NPCS := {
 		"lines": ["Hôm nay ăn mặc đẹp đấy chàng trai.", "Mà thẻ sinh viên của em đâu?"],
 	},
 	"giu_xe": {
-		"name": "Bác giữ xe", "home": Vector2(574, 1168),
+		"name": "Bác giữ xe", "home": Vector2(996, 1210),
 		"lines": ["Cứ giữ thói quen đi sớm này nhé chàng trai.", "Chúc cậu có một ngày tốt lành."],
 	},
 	"lao_cong": {
@@ -125,7 +126,7 @@ func update_role_npc(n: Dictionary, delta: float) -> void:
 		var dirs := [Vector2.ZERO, Vector2.ZERO, Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]
 		n.dir = dirs[randi() % dirs.size()]
 		var off: Vector2 = n.pos - n.home
-		var max_r: float = BAO_VE_WALK_RADIUS if n.role == "bao_ve" else ROLE_WALK_RADIUS
+		var max_r: float = BAO_VE_WALK_RADIUS if n.role == "bao_ve" else (GIU_XE_WALK_RADIUS if n.role == "giu_xe" else ROLE_WALK_RADIUS)
 		if off.length() > max_r:   # đi quá xa thì quay về chỗ đứng
 			n.dir = Vector2(-signf(off.x), 0.0) if absf(off.x) > absf(off.y) else Vector2(0.0, -signf(off.y))
 		if n.dir != Vector2.ZERO:
@@ -133,6 +134,10 @@ func update_role_npc(n: Dictionary, delta: float) -> void:
 	var np: Vector2 = game.move_entity(n.pos, n.dir * ROLE_SPEED * delta)
 	if n.role == "bao_ve" and np.y > game.GATE_Y - 2.0:
 		np.y = n.pos.y
+	if n.role == "giu_xe":
+		var parking_zone: Rect2 = game.PARKING1_RECT.grow(48.0)
+		if not parking_zone.has_point(np) or np.y > game.GATE_Y - 2.0:
+			np = n.pos
 	if np == n.pos and n.dir != Vector2.ZERO:
 		n.timer = 0.0
 		n.dir = Vector2.ZERO

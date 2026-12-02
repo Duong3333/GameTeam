@@ -27,7 +27,7 @@ const ROLE_NPCS := {
 		"lines": ["Hôm nay ăn mặc đẹp đấy chàng trai.", "Mà thẻ sinh viên của em đâu?"],
 	},
 	"giu_xe": {
-		"name": "Bác giữ xe", "home": Vector2(574, 1168),
+		"name": "Bác giữ xe", "home": Vector2(190, 676),
 		"lines": ["Cứ giữ thói quen đi sớm này nhé chàng trai.", "Chúc cậu có một ngày tốt lành."],
 	},
 	"lao_cong": {

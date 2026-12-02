@@ -62,12 +62,21 @@ static func grade_answer(question: Dictionary, response: String) -> Dictionary:
 	result.correct = bool(result.get("gradable", false)) and float(result.get("percentage", 0.0)) >= 100.0 and not bool(result.get("needs_review", true))
 	return result
 
+static func _is_code_snippet(source: String) -> bool:
+	for token in ["cout", "cin", "printf", "scanf", "#include", "int ", "float ", "double ", "char ", "bool ", "void ", "return ", "while(", "while (", "for(", "for (", "if(", "if (", "switch(", "switch ("]:
+		if source.contains(token):
+			return true
+	return false
+
 static func latex_to_readable_text(source: String) -> String:
 	var output := ""
 	var index := 0
+	var in_math := false
+	var is_code := _is_code_snippet(source)
 	while index < source.length():
 		var character := source.substr(index, 1)
 		if character == "$":
+			in_math = not in_math
 			index += 1
 			continue
 		if character == "\\":
@@ -134,6 +143,10 @@ static func latex_to_readable_text(source: String) -> String:
 				output += _latex_command_text(command)
 			continue
 		if character in ["^", "_"]:
+			if not in_math and (is_code or character == "_"):
+				output += character
+				index += 1
+				continue
 			var script := _read_latex_group(source, index + 1)
 			var script_text := ""
 			if not script.is_empty():

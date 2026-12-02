@@ -10,7 +10,7 @@ extends Control
 @export var mascot_left: Texture2D       ## ảnh to góc trái dưới. Để trống thì tự tìm left.png cạnh file script hoặc trong thư mục mascots/
 @export var mascot_top_right: Texture2D  ## ảnh góc phải trên. Để trống thì tự tìm top_right.png cạnh file script
 @export var mascot_gate: Texture2D       ## nhân vật đứng ở cổng. Để trống thì tự tìm gate.png cạnh file script (không có thì dùng nhân vật pixel)
-@export var team_members: PackedStringArray = ["Phan Đăng Dương", "Phạm Lê Nhật Anh", "Huỳnh Quốc Bảo", "Trần Gia Hòa", "Lê Thanh Trọng Nhân", "Đỗ Phú Lâm"]  ## tên các thành viên - điền ở Inspector, hiện trong mục Giới thiệu
+@export var team_members: PackedStringArray = ["Phan Đăng Dương", "Phạm Lê Nhật Anh", "Huỳnh Quốc Bảo", "Trần Gia Hòa", "Lê Thanh Trọng Trân", "Đỗ Phú Lâm"]  ## tên các thành viên - điền ở Inspector, hiện trong mục Giới thiệu
 @export var team_class: String = ""  ## lớp / môn học / GVHD (tuỳ chọn)
 
 const TITLE_A := "DAILY"

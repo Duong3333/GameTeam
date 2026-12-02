@@ -173,25 +173,25 @@ const STORY_OBJECTIVES: Array[Dictionary] = [
 	{"id": "w1_d4_hall", "day": 4, "title": "Tham gia buổi tuyên truyền", "text": "Sau ca học sáng, vào Hội trường B và ngồi nghe 30 giây. +1 ĐRL.", "kind": "hall_sit", "after_minute": 710.0, "deadline_minute": 1020.0, "seconds": 30.0, "drl_reward": 1},
 	{"id": "w1_d4_mc", "day": 4, "title": "Nghe thông báo ở Hội trường B", "text": "Đến gần MC trên sân khấu, nhấn E để nghe thông báo. +1 ĐRL.", "kind": "hall_mc_talk", "deadline_minute": 1020.0, "drl_reward": 1},
 	{"id": "w1_d5_koi", "day": 5, "title": "Thử thách cá koi vàng", "text": "Ngày nghỉ: ra hồ sinh viên và câu được cá koi vàng. +2 ĐRL.", "kind": "rare_fish_caught", "deadline_minute": 1020.0, "drl_reward": 2},
-	{"id": "w1_d5_book", "day": 5, "title": "Đổi không khí cuối tuần", "text": "Ghé căn tin gặp gỡ mọi người.", "kind": "enter_module", "module": "canteen.gd", "deadline_minute": 1020.0},
+	{"id": "w1_d5_book", "day": 5, "title": "Đổi không khí cuối tuần", "text": "Ghé căn tin gặp gỡ mọi người. +1 ĐRL.", "kind": "enter_module", "module": "canteen.gd", "deadline_minute": 1020.0, "drl_reward": 1},
 	{"id": "w1_d6_gift", "day": 6, "title": "Món quà cho bác bảo vệ", "text": "Tặng bác bảo vệ một con cá bạn câu được. Bác sẽ thả nó lại hồ; +2 ĐRL.", "kind": "fish_gift_guard", "deadline_minute": 1020.0, "drl_reward": 2},
 	{"id": "w1_d6_hall", "day": 6, "title": "Nghe chuyện ở Hội trường B", "text": "Ghé Hội trường B và nghe MC chia sẻ một câu chuyện. +1 ĐRL.", "kind": "hall_mc_talk", "deadline_minute": 1020.0, "drl_reward": 1},
-	{"day": 13, "title": "Bài tập đầu tiên", "text": "Mở sổ tay bằng Tab → B và hoàn thành bài tập CSLT.", "kind": "homework_completed", "course": "CSLT"},
-	{"day": 34, "title": "Chuẩn bị giữa kỳ", "text": "Tự học 2 giờ trong game ở thư viện để tăng GPA và nhận ĐRL.", "kind": "library_study", "minutes": 120.0},
-	{"day": 42, "title": "Ôn tập lần cuối", "text": "Tự học thêm 2 giờ trong game ở thư viện trước tuần thi.", "kind": "library_study", "minutes": 120.0},
-	{"day": 52, "title": "Thi giữa kỳ CSLT", "text": "Hoàn thành lượt thi CSLT trong tuần 8.", "kind": "exam_completed", "exam": "CSLT_midterm", "deadline_week": 8},
-	{"day": 58, "title": "Thi giữa kỳ Vi tích phân", "text": "Hoàn thành lượt thi Vi tích phân trong tuần 9.", "kind": "exam_completed", "exam": "VTP1_midterm", "deadline_week": 9},
-	{"day": 84, "title": "Giữ nhịp học tập", "text": "Dành thêm 2 giờ trong game tự học ở thư viện.", "kind": "library_study", "minutes": 120.0},
-	{"day": 105, "title": "Học phí cuối kỳ", "text": "Đọc kỹ thông báo và chọn cách xử lý học phí cuối kỳ.", "kind": "tuition_resolved"},
-	{"day": 108, "title": "Ôn CSLT cuối kỳ", "text": "Tự học thêm 2 giờ trong game ở thư viện để củng cố kiến thức.", "kind": "library_study", "minutes": 120.0},
-	{"day": 114, "title": "Thi cuối kỳ Vi tích phân", "text": "Hoàn thành lượt thi cuối kỳ Vi tích phân.", "kind": "exam_completed", "exam": "VTP1_final", "deadline_week": 17},
+	{"day": 13, "title": "Bài tập đầu tiên", "text": "Mở sổ tay bằng Tab → B và hoàn thành bài tập CSLT.", "kind": "homework_completed", "course": "CSLT", "drl_reward": 2},
+	{"day": 34, "title": "Chuẩn bị giữa kỳ", "text": "Tự học 2 giờ trong game ở thư viện để tăng GPA và nhận ĐRL.", "kind": "library_study", "minutes": 120.0, "drl_reward": 2},
+	{"day": 42, "title": "Ôn tập lần cuối", "text": "Tự học thêm 2 giờ trong game ở thư viện trước tuần thi.", "kind": "library_study", "minutes": 120.0, "drl_reward": 2},
+	{"day": 52, "title": "Thi giữa kỳ CSLT", "text": "Hoàn thành lượt thi CSLT trong tuần 8.", "kind": "exam_completed", "exam": "CSLT_midterm", "deadline_week": 8, "drl_reward": 2},
+	{"day": 58, "title": "Thi giữa kỳ Vi tích phân", "text": "Hoàn thành lượt thi Vi tích phân trong tuần 9.", "kind": "exam_completed", "exam": "VTP1_midterm", "deadline_week": 9, "drl_reward": 2},
+	{"day": 84, "title": "Giữ nhịp học tập", "text": "Dành thêm 2 giờ trong game tự học ở thư viện.", "kind": "library_study", "minutes": 120.0, "drl_reward": 2},
+	{"day": 105, "title": "Học phí cuối kỳ", "text": "Đọc kỹ thông báo và chọn cách xử lý học phí cuối kỳ.", "kind": "tuition_resolved", "drl_reward": 2},
+	{"day": 108, "title": "Ôn CSLT cuối kỳ", "text": "Tự học thêm 2 giờ trong game ở thư viện để củng cố kiến thức.", "kind": "library_study", "minutes": 120.0, "drl_reward": 2},
+	{"day": 114, "title": "Thi cuối kỳ Vi tích phân", "text": "Hoàn thành lượt thi cuối kỳ Vi tích phân.", "kind": "exam_completed", "exam": "VTP1_final", "deadline_week": 17, "drl_reward": 2},
 ]
 
 # Hai hoạt động phụ xoay vòng mỗi ngày để người chơi khám phá các tính năng ngoài lớp học.
 const DAILY_SIDE_ACTIVITIES: Array[Dictionary] = [
 	{"id": "soccer_kicks", "title": "Tập sút bóng", "text": "Sút bóng đá 5 lần ở Nhà Thể dục.", "kind": "progress_counter", "feature": "/scripts/maps/nha_the_duc.gd", "counter": "soccer_kicks_total", "target": 5, "drl_reward": 1},
-	{"id": "rasengan_casts", "title": "Luyện Rasengan", "text": "Thi triển Rasengan 2 lần gần NPC.", "kind": "progress_counter", "feature": "/scripts/features/rasengan.gd", "counter": "cast_total", "target": 2},
-	{"id": "chidori_casts", "title": "Luyện Chidori", "text": "Thi triển Chidori 3 lần gần NPC.", "kind": "progress_counter", "feature": "/scripts/features/chidori.gd", "counter": "cast_total", "target": 3},
+	{"id": "rasengan_casts", "title": "Luyện Rasengan", "text": "Thi triển Rasengan 2 lần gần NPC.", "kind": "progress_counter", "feature": "/scripts/features/rasengan.gd", "counter": "cast_total", "target": 2, "drl_reward": 1},
+	{"id": "chidori_casts", "title": "Luyện Chidori", "text": "Thi triển Chidori 3 lần gần NPC.", "kind": "progress_counter", "feature": "/scripts/features/chidori.gd", "counter": "cast_total", "target": 3, "drl_reward": 1},
 	{"id": "talk_guard", "title": "Thăm hỏi bác bảo vệ", "text": "Nói chuyện với bác bảo vệ.", "kind": "progress_counter", "feature": "/scripts/features/character.gd", "counter": "talked_to_guard_total", "target": 1, "drl_reward": 1},
 	{"id": "talk_cleaner", "title": "Gặp cô lao công", "text": "Nói chuyện với cô lao công.", "kind": "progress_counter", "feature": "/scripts/features/character.gd", "counter": "talked_to_cleaner_total", "target": 1, "drl_reward": 1},
 	{"id": "piano_listen", "title": "Thư giãn cùng tiếng đàn", "text": "Vào Nhà Điều hành và nghe piano 30 giây.", "kind": "progress_counter", "feature": "/scripts/maps/nha_dieu_hanh.gd", "counter": "piano_listen_total", "target": 30, "drl_reward": 1},
@@ -227,6 +227,12 @@ var _objective_feedback := ""
 var _objective_feedback_time := 0.0
 var _objective_display_cache := ""
 var _objective_hud_expanded := false
+var _current_story_day := -1
+var _endgame_shown := false
+var _endgame_layer: CanvasLayer
+var _endgame_title: Label
+var _endgame_body: Label
+var _endgame_menu_btn: Button
 
 func get_week_one_quest_version() -> int:
 	return WEEK_ONE_QUEST_VERSION
@@ -239,6 +245,7 @@ func _ready() -> void:
 	add_child(_layer)
 	_build_ui()
 	_build_objective_ui()
+	_build_endgame_ui()
 	_setup_tick()
 	_layer.visible = false
 
@@ -264,6 +271,8 @@ func _process(delta: float) -> void:
 
 	if DAY_STORIES.has(game.day) and not _shown_days.has(game.day):
 		_show_story(game.day)
+	elif game.day >= 117 and not _endgame_shown:
+		_show_semester_endgame()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_O:
@@ -285,6 +294,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # ---------- HIỆN / ẨN ----------
 func _show_story(day: int) -> void:
+	_current_story_day = day
 	_shown_days[day] = true
 	_was_paused = get_tree().paused
 	var lines: Array = DAY_STORIES[day]
@@ -330,6 +340,8 @@ func _close() -> void:
 	_layer.visible = false
 	_visible = false
 	get_tree().paused = _was_paused
+	if _current_story_day == 116 and not _endgame_shown:
+		_show_semester_endgame()
 
 # ---------- TUYẾN NHIỆM VỤ / EVENT ----------
 func _update_objectives(delta: float) -> void:
@@ -390,9 +402,9 @@ func _update_objectives(delta: float) -> void:
 				objective["progress_seconds"] = float(objective.get("progress_seconds", 0.0)) + delta
 		if _is_objective_complete(objective):
 			objective["status"] = "complete"
-			var drl_reward := int(objective.get("drl_reward", 0))
+			var drl_reward := int(objective.get("drl_reward", 1))
 			if drl_reward > 0 and game.stats != null:
-				game.stats.add_drl(drl_reward, "Nhiệm vụ tuần 1: " + str(objective.get("title", "")))
+				game.stats.add_drl(drl_reward, "Nhiệm vụ ngày: " + str(objective.get("title", "")))
 			_objective_feedback = "✓ Hoàn thành: " + str(objective.get("title", ""))
 			if drl_reward > 0:
 				_objective_feedback += " · +%d ĐRL" % drl_reward
@@ -581,7 +593,7 @@ func _total_library_study_minutes() -> float:
 
 func _build_objective_ui() -> void:
 	_objective_layer = CanvasLayer.new()
-	_objective_layer.layer = 8
+	_objective_layer.layer = 7
 	_objective_layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_objective_layer)
 	var root := Control.new()
@@ -636,6 +648,10 @@ func _build_objective_ui() -> void:
 	column.add_child(_objective_detail)
 
 
+func _is_student_panel_open() -> bool:
+	var panel_feature := _find_feature_with_script("/scripts/features/student_panel.gd")
+	return panel_feature != null and bool(panel_feature.get("active"))
+
 func _refresh_objective_ui() -> void:
 	if _objective_layer == null:
 		return
@@ -682,7 +698,7 @@ func _refresh_objective_ui() -> void:
 		else:
 			title = activity_title
 			body = "%d/%d · %s" % [resolved_count + 1, current.size(), str(active_objective.get("title", ""))] if _objective_hud_expanded else "%d/%d" % [resolved_count + 1, current.size()]
-	var should_show := shown
+	var should_show := shown and not _is_student_panel_open()
 	var display_key := "%s|%s|%s|%s|%s|%s" % [str(should_show), str(_objective_hud_expanded), title, body, detail, text_color.to_html(true)]
 	if display_key == _objective_display_cache:
 		return
@@ -813,3 +829,112 @@ func _build_ui() -> void:
 	_hint_label.add_theme_font_size_override("font_size", 10)
 	_hint_label.add_theme_color_override("font_color", Color("64748b"))
 	col.add_child(_hint_label)
+
+
+func _build_endgame_ui() -> void:
+	_endgame_layer = CanvasLayer.new()
+	_endgame_layer.layer = 35
+	_endgame_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	_endgame_layer.visible = false
+	add_child(_endgame_layer)
+
+	var bg := ColorRect.new()
+	bg.color = Color(0.02, 0.04, 0.09, 0.86)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_endgame_layer.add_child(bg)
+
+	var panel := PanelContainer.new()
+	panel.position = Vector2(36, 26)
+	panel.size = Vector2(408, 218)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("0f172a")
+	style.border_color = Color("ffd23f")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(10)
+	style.set_content_margin_all(14)
+	panel.add_theme_stylebox_override("panel", style)
+	_endgame_layer.add_child(panel)
+
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	panel.add_child(col)
+
+	_endgame_title = Label.new()
+	_endgame_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_endgame_title.add_theme_font_size_override("font_size", 13)
+	_endgame_title.add_theme_color_override("font_color", Color("ffd23f"))
+	col.add_child(_endgame_title)
+
+	_endgame_body = Label.new()
+	_endgame_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_endgame_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_endgame_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_endgame_body.add_theme_font_size_override("font_size", 9)
+	_endgame_body.add_theme_color_override("font_color", Color("f8fafc"))
+	col.add_child(_endgame_body)
+
+	var btn_row := HBoxContainer.new()
+	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	btn_row.add_theme_constant_override("separation", 12)
+	col.add_child(btn_row)
+
+	_endgame_menu_btn = _make_endgame_button("VỀ MENU CHÍNH", Color("8b2635"), Color("b94b58"))
+	_endgame_menu_btn.pressed.connect(_go_to_main_menu)
+	btn_row.add_child(_endgame_menu_btn)
+
+	var free_btn := _make_endgame_button("TIẾP TỤC DẠO CHƠI", Color("1e3a5f"), Color("2c5282"))
+	free_btn.pressed.connect(_close_endgame_continue)
+	btn_row.add_child(free_btn)
+
+
+func _make_endgame_button(text: String, bg: Color, hover_bg: Color) -> Button:
+	var btn := Button.new()
+	btn.text = text
+	btn.custom_minimum_size = Vector2(150, 24)
+	btn.add_theme_font_size_override("font_size", 9)
+	btn.add_theme_color_override("font_color", Color.WHITE)
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = bg
+	normal.border_color = Color("64748b")
+	normal.set_border_width_all(1)
+	normal.set_corner_radius_all(6)
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = hover_bg
+	btn.add_theme_stylebox_override("normal", normal)
+	btn.add_theme_stylebox_override("hover", hover)
+	btn.add_theme_stylebox_override("pressed", normal)
+	return btn
+
+
+func _show_semester_endgame() -> void:
+	_endgame_shown = true
+	var gpa_v := float(game.stats.get("gpa")) if game.stats != null else 3.0
+	var drl_v := int(game.stats.get("drl")) if game.stats != null else 70
+	var rank := "HOÀN THÀNH HỌC KỲ"
+	if gpa_v >= 3.2 and drl_v >= 80:
+		rank = "XUẤT SẮC · SINH VIÊN TIÊU BIỂU"
+	elif gpa_v < 2.0 or drl_v < 50:
+		rank = "CẢNH BÁO HỌC VỤ"
+	_endgame_title.text = "🎓 KẾT THÚC HỌC KỲ · END GAME"
+	_endgame_body.text = "Xếp loại: %s\nGPA: %.2f/4.0   |   Điểm rèn luyện: %d/100\n\nChúc mừng bạn đã hoàn thành trọn vẹn học kỳ đầu tiên tại HCMUS Cơ sở Đông Hòa!\nCảm ơn bạn đã đồng hành và trải nghiệm Daily US.\nChúc bạn nhiều sức khỏe, học tốt và hẹn gặp lại!" % [rank, gpa_v, drl_v]
+	super.begin()
+	_endgame_layer.visible = true
+	get_tree().paused = true
+	_endgame_menu_btn.grab_focus()
+
+
+func _close_endgame_continue() -> void:
+	_endgame_layer.visible = false
+	get_tree().paused = false
+	super.finish()
+
+
+func _go_to_main_menu() -> void:
+	for feature in game.features:
+		if feature != null and is_instance_valid(feature) and feature.has_method("save_game"):
+			feature.call("save_game")
+			break
+	_endgame_layer.visible = false
+	get_tree().paused = false
+	super.finish()
+	get_tree().change_scene_to_file("res://scripts/menu/main_menu.tscn")

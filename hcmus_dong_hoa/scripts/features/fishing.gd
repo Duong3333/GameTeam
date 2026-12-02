@@ -239,7 +239,8 @@ func _process(delta: float) -> void:
 			result_t += delta
 			if result_t >= RESULT_TIME:
 				finish()
-	ui.queue_redraw()
+	if active or near or not splashes.is_empty():
+		ui.queue_redraw()
 
 func _update_splashes(delta: float) -> void:
 	for sp in splashes:
