@@ -33,7 +33,7 @@ const MAP_TITLE_PANEL := Rect2(376, 29, 96, 9)
 const MINIMAP_ORIGIN := Vector2(376, 40)
 const MINIMAP_WIDTH := 96.0
 
-var debug_keys := true
+var debug_keys := false   # true = bật phím test 1-5 (cộng/trừ ĐRL, tua 1 ngày, tua 7 ngày). Đưa bản chơi chính thức thì để false.
 var doors: Node            # building_doors.gd: biet nguoi choi dang o trong toa nha hay khong
 var hud_hidden := false    # phim F1: an/hien cac khung goc trai (tranh xung dot voi phim H danh nhau)
 var stats: Node
@@ -160,7 +160,7 @@ func _process(delta: float) -> void:
 		canvas.queue_redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not debug_keys or stats == null:
+	if stats == null:
 		return
 	# Khong kich hoat phim tat khi dang go chu hoac dang lam quiz.
 	if get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit:
@@ -168,9 +168,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if game.has_method("is_busy") and game.is_busy():
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
+		# F1 (ẩn/hiện HUD) luôn hoạt động, không phụ thuộc debug_keys.
+		if event.keycode == KEY_F1:
+			hud_hidden = not hud_hidden
+			return
+		if not debug_keys:
+			return
 		match event.keycode:
-			KEY_F1:
-				hud_hidden = not hud_hidden
 			KEY_1:
 				stats.add_drl(1, "Đi học đúng giờ")
 			KEY_2:

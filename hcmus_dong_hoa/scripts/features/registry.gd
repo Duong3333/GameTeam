@@ -17,7 +17,7 @@ const LIST := [
 	"res://scripts/features/danhnhau.gd",        # đứng gần NPC và bấm H để đánh trêu (UpdateMap)
 	"res://scripts/features/daily_story.gd",     # Cốt truyện theo ngày (typewriter, hiện trước daily_summary)
 	"res://scripts/features/daily_summary.gd",   # Tổng kết cuối ngày (UpdateMap)
-	"res://scripts/features/admin_time.gd",      # Chế độ admin: tua tuần, thứ và giờ từ menu Esc
+	# "res://scripts/features/admin_time.gd",      # Chế độ admin: tua tuần, thứ và giờ từ menu Esc
 	"res://scripts/features/bench_sitting.gd",   # Bấm E để ngồi và đứng dậy khỏi ghế đá (UpdateMap)
 	"res://scripts/features/chidori.gd",         # Thử nghiệm Chidori: bấm J gần NPC (UpdateMap)
 	"res://scripts/features/game_pace.gd",       # Làm chậm thời gian để người chơi khám phá; quiz chậm thêm 10 lần
