@@ -68,12 +68,18 @@ func draw_bench(bench: Variant) -> void:
 	var p := get_bench_position(bench)
 	var vertical := bool(bench.get("vertical", false)) if bench is Dictionary else false
 	var length := float(bench.get("length", 18.0)) if bench is Dictionary else 18.0
+	var rotation := PI * 0.5 if vertical else 0.0
 	var half_bounds := Vector2(11.0, length * 0.5 + 2.0) if vertical else Vector2(length * 0.5 + 2.0, 11.0)
 	if not view.intersects(Rect2(p - half_bounds, half_bounds * 2.0)):
 		return
-	if not (bench is Dictionary and bool(bench.get("study_seat", false))):
-		shadow(p + Vector2(0, 1), length * 0.6, PI * 0.5 if vertical else 0.0)
-	draw_set_transform(p, PI * 0.5 if vertical else 0.0, Vector2.ONE)
+	if bench is Dictionary and bool(bench.get("study_seat", false)):
+		# Low-opacity cast shadow, aligned with the long plank and offset down.
+		draw_set_transform(p + Vector2(1.0, 1.5), rotation, Vector2(1.0, 0.16))
+		draw_circle(Vector2.ZERO, length * 0.5, Color(0, 0, 0, 0.10))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	else:
+		shadow(p + Vector2(0, 1), length * 0.6, rotation)
+	draw_set_transform(p, rotation, Vector2.ONE)
 	rc(-length * 0.5, -9, length, 3, Color("8a5a32"))
 	rc(-length * 0.5, -6, length, 2, Color("a8733f"))
 	rc(-length * 0.5, -4, length, 3, Color("8a5a32"))
@@ -196,8 +202,9 @@ func draw_ground() -> void:
 	paved(Rect2(1377, 855, 445, 24), beige)
 	paved(Rect2(1377, 254, 24, 625), beige)
 	paved(Rect2(1798, 254, 24, 625), beige)
-	draw_rect(Rect2(1438, 600, 322, 235), beige)
+	paved(Rect2(1438, 600, 322, 235), beige)
 	draw_rect(Rect2(1580, 608, 36, 219), Color("4a9a3a"))
+	_draw_study_area_details()
 
 	# ── Sân cỏ trước Hội trường B (LAWN_B_RECT) — texture cỏ ──
 	var lb := LAWN_B_RECT
@@ -268,6 +275,34 @@ func draw_ground() -> void:
 	paved(Rect2(60, 1300, 100, 60), Color("9096a0"))
 	draw_t1_strip()
 	draw_school_gate()
+
+func _draw_study_area_details() -> void:
+	# Fine, low-contrast cracks on the exposed paving around the tables.
+	var crack_color := Color(0.43, 0.36, 0.25, 0.34)
+	draw_polyline(PackedVector2Array([Vector2(1448, 654), Vector2(1452, 657), Vector2(1451, 660), Vector2(1456, 663)]), crack_color, 1.0, true)
+	draw_polyline(PackedVector2Array([Vector2(1750, 696), Vector2(1746, 699), Vector2(1749, 702), Vector2(1744, 706)]), crack_color, 1.0, true)
+	draw_polyline(PackedVector2Array([Vector2(1449, 803), Vector2(1453, 800), Vector2(1452, 797), Vector2(1457, 794)]), crack_color, 1.0, true)
+
+	# Sparse blades at the edges of the grass strip keep its walking center clear.
+	for p in [Vector2(1585, 632), Vector2(1611, 651), Vector2(1586, 687), Vector2(1610, 718), Vector2(1585, 750), Vector2(1611, 789), Vector2(1586, 811)]:
+		draw_line(p, p + Vector2(-1.5, -4.0), Color("347c32"), 1.0, true)
+		draw_line(p, p + Vector2(1.0, -3.0), Color("72ad4d"), 1.0, true)
+
+	# A few small dry leaves and bits of grass, kept away from the table tops.
+	_draw_small_leaf(Vector2(1465, 707), Color("9b8046"))
+	_draw_small_leaf(Vector2(1740, 747), Color("a78c50"))
+	_draw_small_leaf(Vector2(1570, 817), Color("92764a"))
+	_draw_small_leaf(Vector2(1630, 622), Color("a18a51"))
+
+
+func _draw_small_leaf(p: Vector2, leaf_color: Color) -> void:
+	var leaf := PackedVector2Array([
+		p + Vector2(-3.0, 0.0), p + Vector2(-1.0, -1.5),
+		p + Vector2(3.0, 0.0), p + Vector2(0.5, 1.5),
+	])
+	draw_colored_polygon(leaf, leaf_color)
+	draw_line(p + Vector2(-2.0, 0.0), p + Vector2(2.0, 0.0), leaf_color.darkened(0.25), 0.7, true)
+
 
 # ─── DẢI QUÁN ĐƯỜNG NỘI BỘ, CỔNG TRƯỜNG ─────────────────────────────────────
 func draw_t1_strip() -> void:

@@ -156,7 +156,9 @@ func _process_active_class_session() -> void:
 	# Nguoi choi co the dong man hinh ket qua som; mo lai input trong phong,
 	# nhung session_id da duoc danh dau nen khong the lam lai Quiz trong cung tiet.
 	_set_room_input_locked(_active_room, false)
-	if game.day > _active_class_day or (game.day == _active_class_day and game.game_min >= _active_class_end):
+	var quiz_closed: bool = _quiz == null or not bool(_quiz.call("is_class_quiz_open"))
+	var class_ended: bool = int(game.day) > _active_class_day or (int(game.day) == _active_class_day and float(game.game_min) >= _active_class_end)
+	if quiz_closed or class_ended:
 		_complete_class_session()
 
 func _set_room_input_locked(room: Node, locked: bool) -> void:
@@ -190,7 +192,7 @@ func _assign_homework() -> void:
 		"completed": false,
 	})
 	if _student_panel != null:
-		_student_panel.call("show_notice", "BÀI TẬP VỀ NHÀ", "Bài tập tuần %d môn Cơ sở lập trình lý thuyết đã được giao. Nhấn Tab rồi B để mở." % week)
+		_student_panel.call("show_notice", "BÀI TẬP VỀ NHÀ", "Bài tập tuần %d môn %s đã được giao. Nhấn Tab rồi B để mở." % [week, _active_course_title])
 
 func get_homework_assignments() -> Array:
 	return _homework_assignments.duplicate(true)

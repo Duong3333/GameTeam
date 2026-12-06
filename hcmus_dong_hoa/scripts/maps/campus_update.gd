@@ -18,7 +18,46 @@ func update_player(delta: float) -> void:
 		else:
 			facing = 1 if v.y < 0.0 else 0
 		anim += delta
-	player = move_entity(player, v * delta)
+	player = move_player(player, v * delta)
+
+func move_player(p: Vector2, v: Vector2) -> Vector2:
+	var a := p + Vector2(v.x, 0.0)
+	if blocked(a) or _blocked_by_npcs(p, a):
+		a = p
+	var b := a + Vector2(0.0, v.y)
+	if blocked(b) or _blocked_by_npcs(a, b):
+		b = a
+	return b
+
+func _blocked_by_npcs(cur_pos: Vector2, next_pos: Vector2) -> bool:
+	var cur_hit := Rect2(cur_pos.x - 4.0, cur_pos.y - 4.0, 8.0, 4.0)
+	var next_hit := Rect2(next_pos.x - 4.0, next_pos.y - 4.0, 8.0, 4.0)
+	for n in npcs:
+		if n is Dictionary and not bool(n.get("hidden", false)):
+			var npos: Variant = n.get("pos")
+			if npos is Vector2 and _npc_blocks_step(cur_pos, next_pos, cur_hit, next_hit, npos):
+				return true
+	var features_list: Variant = get("features")
+	if features_list is Array:
+		for f in features_list:
+			if f == null or not is_instance_valid(f):
+				continue
+			var role_npcs: Variant = f.get("_npcs")
+			if role_npcs is Array:
+				for rn in role_npcs:
+					if rn is Dictionary and rn.has("role") and not bool(rn.get("hidden", false)):
+						var rpos: Variant = rn.get("pos")
+						if rpos is Vector2 and _npc_blocks_step(cur_pos, next_pos, cur_hit, next_hit, rpos):
+							return true
+	return false
+
+func _npc_blocks_step(cur_pos: Vector2, next_pos: Vector2, cur_hit: Rect2, next_hit: Rect2, npc_pos: Vector2) -> bool:
+	var npc_hit := Rect2(npc_pos.x - 4.0, npc_pos.y - 4.0, 8.0, 4.0)
+	if not next_hit.intersects(npc_hit):
+		return false
+	if cur_hit.intersects(npc_hit) and next_pos.distance_squared_to(npc_pos) > cur_pos.distance_squared_to(npc_pos):
+		return false
+	return true
 
 func update_npcs(delta: float) -> void:
 	for n in npcs:
@@ -31,7 +70,8 @@ func update_npcs(delta: float) -> void:
 			n.timer = randf_range(1.0, 3.0)
 			n.dir = [Vector2.ZERO, Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT][randi() % 5]
 			if randf() < 0.18:
-				n.say = LINES[randi() % LINES.size()]
+				var npc_lines: Array = DialogueData.get_string_array("campus_npc_lines", "", LINES)
+				n.say = str(npc_lines[randi() % npc_lines.size()])
 				n.say_t = 2.2
 		var np: Vector2 = move_entity(n.pos, n.dir * 22.0 * delta)
 		if np == n.pos and n.dir != Vector2.ZERO:

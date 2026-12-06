@@ -12,6 +12,7 @@ const ROLE_TALK_RANGE := 30.0
 const ROLE_SPEED := 20.0
 const ROLE_WALK_RADIUS := 36.0
 const BAO_VE_WALK_RADIUS := 22.0
+const GIU_XE_WALK_RADIUS := 36.0
 const ROLE_SAY_TIME := 4.5
 const Schedule := preload("res://scripts/features/schedule_data.gd")
 
@@ -46,7 +47,7 @@ const ROLE_NPCS := {
 		"lines": ["Hôm nay ăn mặc đẹp đấy chàng trai.", "Mà thẻ sinh viên của em đâu?"],
 	},
 	"giu_xe": {
-		"name": "Bác giữ xe", "home": Vector2(190, 676),
+		"name": "Bác giữ xe", "home": Vector2(996, 1210),
 		"lines": ["Cứ giữ thói quen đi sớm này nhé chàng trai.", "Chúc cậu có một ngày tốt lành."],
 	},
 	"lao_cong": {
@@ -57,6 +58,8 @@ const ROLE_NPCS := {
 
 
 var _npcs: Array = []
+var talked_to_guard_total := 0
+var talked_to_cleaner_total := 0
 
 # ---------- Vẽ: gọi các hàm vẽ có sẵn của game ----------
 # _cv = null: vẽ lên thế giới (game). Khác null: vẽ lên canvas của phòng học (draw_teacher_indoor).
@@ -78,6 +81,7 @@ func ctext(t: String, x: float, y: float, w: float, sz: int, c: Color) -> void:
 func _ready() -> void:
 	for id in ROLE_NPCS:
 		var info: Dictionary = ROLE_NPCS[id]
+		var dlg: Dictionary = DialogueData.get_role_npc_info(id, info.name, info.lines)
 		var p: Vector2 = info.home
 		var found: bool = not game.blocked(p)
 		var r := 4.0
@@ -89,7 +93,7 @@ func _ready() -> void:
 					found = true
 					break
 			r += 4.0
-		var npc: Dictionary = {"role": id, "name": info.name, "lines": info.lines, "line_i": 0, "home": p, "pos": p,
+		var npc: Dictionary = {"role": id, "name": dlg.name, "lines": dlg.lines, "line_i": 0, "home": p, "pos": p,
 			"dir": Vector2.ZERO, "timer": randf_range(0.5, 2.0), "face": 0, "anim": 0.0, "idle_t": randf() * 6.0,
 			"say": "", "say_t": 0.0, "talk": 0.0, "sched": false, "hidden": false}
 		if TEACHERS.has(id):   # giáo viên: do _update_teacher điều khiển, bắt đầu ngày ở ngoài trường
@@ -123,7 +127,7 @@ func update_role_npc(n: Dictionary, delta: float) -> void:
 		var dirs := [Vector2.ZERO, Vector2.ZERO, Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]
 		n.dir = dirs[randi() % dirs.size()]
 		var off: Vector2 = n.pos - n.home
-		var max_r: float = BAO_VE_WALK_RADIUS if n.role == "bao_ve" else ROLE_WALK_RADIUS
+		var max_r: float = BAO_VE_WALK_RADIUS if n.role == "bao_ve" else (GIU_XE_WALK_RADIUS if n.role == "giu_xe" else ROLE_WALK_RADIUS)
 		if off.length() > max_r:   # đi quá xa thì quay về chỗ đứng
 			n.dir = Vector2(-signf(off.x), 0.0) if absf(off.x) > absf(off.y) else Vector2(0.0, -signf(off.y))
 		if n.dir != Vector2.ZERO:
@@ -131,6 +135,10 @@ func update_role_npc(n: Dictionary, delta: float) -> void:
 	var np: Vector2 = game.move_entity(n.pos, n.dir * ROLE_SPEED * delta)
 	if n.role == "bao_ve" and np.y > game.GATE_Y - 2.0:
 		np.y = n.pos.y
+	if n.role == "giu_xe":
+		var parking_zone: Rect2 = game.PARKING1_RECT.grow(48.0)
+		if not parking_zone.has_point(np) or np.y > game.GATE_Y - 2.0:
+			np = n.pos
 	if np == n.pos and n.dir != Vector2.ZERO:
 		n.timer = 0.0
 		n.dir = Vector2.ZERO
@@ -168,6 +176,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var n: Variant = role_npc_near()
 	if n == null:
+		return
+	if str(n.role) == "bao_ve":
+		talked_to_guard_total += 1
+	elif str(n.role) == "lao_cong":
+		talked_to_cleaner_total += 1
+	if str(n.role) == "bao_ve" and _try_fish_gift_to_guard(n):
+		get_viewport().set_input_as_handled()
 		return
 	var exam := Schedule.exam_for_teacher(str(n.role))
 	if not exam.is_empty():
@@ -230,6 +245,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	n.dir = Vector2.ZERO
 	n.face = role_face(game.player - n.pos)
 	get_viewport().set_input_as_handled()
+
+func _try_fish_gift_to_guard(n: Dictionary) -> bool:
+	var story: Node = null
+	for feature in game.features:
+		var attached_script: Variant = feature.get_script()
+		if attached_script is Script and str(attached_script.resource_path).ends_with("/scripts/features/daily_story.gd"):
+			story = feature
+			break
+	if story == null or not story.has_method("wants_fish_donation") or not bool(story.call("wants_fish_donation")):
+		return false
+	for feature in game.features:
+		if not feature.has_method("give_fish_to_guard"):
+			continue
+		var fish_name := str(feature.call("give_fish_to_guard"))
+		n.say = "Câu được con nào chưa? Bác thích cá rô phi lắm." if fish_name.is_empty() else "Cảm ơn con %s nhé! Bác sẽ đem thả lại hồ." % fish_name
+		n.say_t = ROLE_SAY_TIME
+		n.talk = ROLE_SAY_TIME
+		n.dir = Vector2.ZERO
+		n.face = role_face(game.player - n.pos)
+		return true
+	return false
 
 # Vẽ lên thế giới (sau khi game đã vẽ cây, người, đèn, ghế). Để NPC không đè lên vật đứng TRƯỚC mặt nó,
 # ta xếp NPC cùng các vật ở gần theo y rồi vẽ lại các vật đó đúng thứ tự (cùng hàm vẽ của game, nên giống hệt).

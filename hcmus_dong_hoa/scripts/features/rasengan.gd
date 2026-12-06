@@ -21,6 +21,8 @@ var _clock := 0.0
 var _sound_player: AudioStreamPlayer
 var _cast_duration := 0.0
 var _hit_done := false
+var _cast_side := 1.0
+var cast_total := 0
 
 
 func _ready() -> void:
@@ -45,16 +47,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	var to_target: Vector2 = target["pos"] - _player_pos()
 	_direction = to_target.normalized() if to_target.length() > 0.1 else _face_vector(int(game.facing))
 	game.facing = _face_index(_direction)
+	_cast_side = -1.0 if _direction.x < -0.1 else 1.0
 	var canteen := _canteen()
 	if canteen != null and bool(canteen.get("inside")):
 		canteen.set("_face", game.facing)
 	_phase = "charge"
+	cast_total += 1
 	_phase_time = 0.0
 	_cast_duration = maxf(RASENGAN_SOUND.get_length(), STRIKE_TIME + RECOVER_TIME + 0.25)
 	_hit_done = false
 	_cooldown = COOLDOWN
 	_sound_player.play()
-	game.hidden_arms = 3
+	game.hidden_arms = 1 if _cast_side < 0.0 else 2
 	begin()
 	get_viewport().set_input_as_handled()
 
@@ -190,10 +194,10 @@ func draw_front_layer() -> void:
 	var player := _player_pos()
 	if not game.view.grow(70.0).has_point(player):
 		return
-	var side := Vector2(-_direction.y, _direction.x)
 	var bob := sin(_clock * 4.0) * 1.2 if _phase == "charge" else 0.0
 	var strike := clampf(_phase_time / STRIKE_TIME, 0.0, 1.0) if _phase == "strike" else 0.0
-	var hand := player + _direction * (12.0 + 10.0 * strike) + Vector2(0.0, -10.0 + bob)
+	var hand := player + Vector2(_cast_side * (13.0 + 8.0 * strike), -9.0 + bob)
+	hand.y = maxf(hand.y, player.y - 10.0) # Keep the chakra and forearms below the face.
 	var charge_duration := maxf(_cast_duration - STRIKE_TIME - RECOVER_TIME, 0.01)
 	var radius := 3.0 + 6.0 * clampf(_phase_time / charge_duration, 0.0, 1.0)
 	if _phase == "recover":
@@ -221,20 +225,12 @@ func draw_front_layer() -> void:
 
 
 func _draw_rasengan_arms(player: Vector2, orb: Vector2, extension: float) -> void:
-	var side := Vector2(-_direction.y, _direction.x)
-	var up := Vector2(0.0, -10.0)
-	var left_shoulder := player + side * 4.0 + up
-	var right_shoulder := player - side * 4.0 + up
-	var left_elbow := player + _direction * (3.0 + extension * 3.0) + side * 7.0 + up
-	var right_elbow := player + _direction * (3.0 + extension * 3.0) - side * 7.0 + up
-	var left_hand := orb - side * 3.0
-	var right_hand := orb + side * 3.0
-	_draw_sleeve(left_shoulder, left_elbow)
-	_draw_sleeve(left_elbow, left_hand)
-	_draw_sleeve(right_shoulder, right_elbow)
-	_draw_sleeve(right_elbow, right_hand)
-	_draw_wrist(left_hand)
-	_draw_wrist(right_hand)
+	var up := Vector2(0.0, -9.0)
+	var shoulder := player + Vector2(_cast_side * 5.0, 0.0) + up
+	var elbow := player + Vector2(_cast_side * (9.0 + extension * 2.0), 0.0) + up
+	_draw_sleeve(shoulder, elbow)
+	_draw_sleeve(elbow, orb)
+	_draw_wrist(orb)
 
 
 func _draw_sleeve(from: Vector2, to: Vector2) -> void:

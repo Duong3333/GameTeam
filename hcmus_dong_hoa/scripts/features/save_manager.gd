@@ -82,6 +82,7 @@ func save_game() -> void:
 			"shown_days": shown_arr,
 			"unlocked_objectives": unlocked.duplicate(true) if unlocked is Dictionary else {},
 			"objective_queue": queue.duplicate(true) if queue is Array else [],
+			"week_one_quest_version": int(story.call("get_week_one_quest_version")) if story.has_method("get_week_one_quest_version") else 0,
 		}
 
 	var attendance := _find_feature_with_script("/scripts/features/class_attendance.gd")
@@ -140,22 +141,28 @@ func load_game() -> void:
 	var story := _find_feature_with_script("/scripts/features/daily_story.gd")
 	if story != null and data.get("story") is Dictionary:
 		var sdata: Dictionary = data["story"]
+		var quest_version := int(sdata.get("week_one_quest_version", 0))
+		if story.has_method("migrate_week_one_objectives"):
+			story.call("migrate_week_one_objectives", quest_version)
 		var shown_dict: Dictionary = {}
 		var shown_arr: Variant = sdata.get("shown_days", [])
 		if shown_arr is Array:
 			for d in shown_arr:
 				shown_dict[int(d)] = true
 		story.set("_shown_days", shown_dict)
-		if sdata.get("unlocked_objectives") is Dictionary:
-			story.set("_unlocked_objectives", (sdata["unlocked_objectives"] as Dictionary).duplicate(true))
-		var q_arr: Variant = sdata.get("objective_queue", [])
-		if q_arr is Array:
-			var target_q: Variant = story.get("_objective_queue")
-			if target_q is Array:
-				target_q.clear()
-				for item in q_arr:
-					if item is Dictionary:
-						target_q.append((item as Dictionary).duplicate(true))
+		if not story.has_method("get_week_one_quest_version") or quest_version >= int(story.call("get_week_one_quest_version")):
+			if sdata.get("unlocked_objectives") is Dictionary:
+				story.set("_unlocked_objectives", (sdata["unlocked_objectives"] as Dictionary).duplicate(true))
+			var q_arr: Variant = sdata.get("objective_queue", [])
+			if q_arr is Array:
+				var target_q: Variant = story.get("_objective_queue")
+				if target_q is Array:
+					target_q.clear()
+					for item in q_arr:
+						if item is Dictionary:
+							target_q.append((item as Dictionary).duplicate(true))
+		if story.has_method("restore_objective_progress"):
+			story.call("restore_objective_progress")
 
 	var summary := _find_feature_with_script("/scripts/features/daily_summary.gd")
 	if summary != null:

@@ -23,6 +23,8 @@ var _hit_done := false
 var _clock := 0.0
 var _electric_player: AudioStreamPlayer
 var _cast_duration := 0.0
+var _cast_side := 1.0
+var cast_total := 0
 
 
 func _ready() -> void:
@@ -55,17 +57,19 @@ func _start_chidori(target: Dictionary) -> void:
 	var to_target: Vector2 = target["pos"] - _dash_start
 	_dash_dir = to_target.normalized() if to_target.length() > 0.1 else _face_vector(int(game.facing))
 	game.facing = _face_index(_dash_dir)
+	_cast_side = -1.0 if _dash_dir.x < -0.1 else 1.0
 	var canteen := _canteen()
 	if canteen != null and bool(canteen.get("inside")):
 		canteen.set("_face", game.facing)
 	_dash_end = _choose_dash_end(target["pos"], -_dash_dir)
 	_cast_duration = maxf(CHIDORI_SOUND.get_length(), DASH_TIME + RECOVER_TIME + 0.25)
 	_phase = "charge"
+	cast_total += 1
 	_phase_time = 0.0
 	_hit_done = false
 	_cooldown = COOLDOWN
 	_electric_player.play()
-	game.hidden_arms = 3
+	game.hidden_arms = 1 if _cast_side < 0.0 else 2
 	begin()
 
 
@@ -247,26 +251,30 @@ func draw_front_layer() -> void:
 	var target_pos: Vector2 = _target["pos"] if _target is Dictionary else player + _dash_dir * 24.0
 	if not game.view.grow(90.0).has_point(player):
 		return
-	var hand := player + _dash_dir * 10.0 + Vector2(-_dash_dir.y, _dash_dir.x) * 3.0 + Vector2(0.0, -10.0)
+	var hand := player + Vector2(_cast_side * 13.0, -9.0)
+	hand.y = maxf(hand.y, player.y - 10.0) # Keep the charge below the face.
 	var alpha := 1.0
 	if _phase == "recover":
 		alpha = clampf(1.0 - _phase_time / RECOVER_TIME, 0.0, 1.0)
 	var arm_tip := hand
 	if _phase == "charge":
 		var charge := clampf(_phase_time / maxf(_cast_duration - DASH_TIME - RECOVER_TIME, 0.01), 0.0, 1.0)
-		var orb_radius := 3.0 + charge * 5.0
+		var flash := 0.35 + absf(sin(_clock * 34.0)) * 0.65
 		_draw_chidori_arms(player, hand)
-		game.draw_circle(hand, orb_radius + 6.0, Color(ELECTRIC_BLUE, 0.10 + charge * 0.12))
-		game.draw_circle(hand, orb_radius + 2.0, Color(ELECTRIC_BLUE, 0.32 + charge * 0.25))
-		game.draw_circle(hand, orb_radius, Color("8beaff"))
-		game.draw_circle(hand, orb_radius * 0.38, ELECTRIC_CORE)
-		for i in 5:
-			var angle := _clock * 17.0 + float(i) * TAU / 5.0
-			var spark := hand + Vector2.from_angle(angle) * (orb_radius + 2.0 + fmod(_clock * 10.0 + float(i) * 2.0, 7.0))
-			game.draw_line(spark, hand, Color(ELECTRIC_BLUE, alpha * 0.75), 1.2, true)
+		# Các tia chớp lóe ngay quanh bàn tay, cố định theo hướng đánh; chỉ độ dài và
+		# độ sáng nhấp nháy tăng dần khi gồng, không quay thành vòng hay kéo thành luồng xa.
+		var spark_spread: Array[float] = [-1.35, -0.95, -0.58, -0.22, 0.22, 0.58, 0.95, 1.35]
+		for i in spark_spread.size():
+			var spark_dir := _dash_dir.rotated(spark_spread[i])
+			var flicker := 0.55 + absf(sin(_clock * 39.0 + float(i) * 2.1)) * 0.45
+			var spark_length := (2.5 + charge * 6.5) * flicker
+			_draw_bolt(hand, hand + spark_dir * spark_length, alpha * flash * flicker, 0.8 + charge * 0.65)
+		game.draw_circle(hand, 2.0 + charge * 2.0, Color(ELECTRIC_BLUE, alpha * flash * 0.35))
+		game.draw_circle(hand, 1.0 + charge, Color(ELECTRIC_CORE, alpha * flash))
 	if _phase == "dash":
 		var strike := clampf(_phase_time / DASH_TIME, 0.0, 1.0)
-		arm_tip = player + _dash_dir * (14.0 + 8.0 * strike) + Vector2(0.0, -10.0)
+		arm_tip = player + Vector2(_cast_side * (13.0 + 5.0 * strike), -9.0)
+		arm_tip.y = maxf(arm_tip.y, player.y - 10.0)
 		_draw_chidori_arms(player, arm_tip)
 		# Keep the lightning bound to the striking hand: no beam stretching across the scene.
 		_draw_bolt(arm_tip, arm_tip + _dash_dir * 14.0, alpha)
@@ -282,18 +290,12 @@ func draw_front_layer() -> void:
 
 
 func _draw_chidori_arms(player: Vector2, lead_hand: Vector2) -> void:
-	var side := Vector2(-_dash_dir.y, _dash_dir.x)
-	var up := Vector2(0.0, -10.0)
-	var lead_shoulder := player + side * 4.0 + up
-	var lead_elbow := player + _dash_dir * 3.0 + side * 7.0 + up
-	var support_shoulder := player - side * 4.0 + up
-	var support_elbow := player - _dash_dir * 2.0 - side * 6.0 + up
-	_draw_sleeve(lead_shoulder, lead_elbow)
-	_draw_sleeve(lead_elbow, lead_hand)
+	var up := Vector2(0.0, -9.0)
+	var shoulder := player + Vector2(_cast_side * 5.0, 0.0) + up
+	var elbow := player + Vector2(_cast_side * 9.0, 0.0) + up
+	_draw_sleeve(shoulder, elbow)
+	_draw_sleeve(elbow, lead_hand)
 	_draw_hand_pixel(lead_hand)
-	_draw_sleeve(support_shoulder, support_elbow)
-	_draw_sleeve(support_elbow, support_elbow + _dash_dir * 2.0)
-	_draw_hand_pixel(support_elbow + _dash_dir * 2.0)
 
 
 func _draw_sleeve(from: Vector2, to: Vector2) -> void:
@@ -306,15 +308,17 @@ func _draw_hand_pixel(at: Vector2) -> void:
 	game.draw_circle(at.round(), 1.5, Color("f1c27d"))
 
 
-func _draw_bolt(start: Vector2, end: Vector2, alpha: float) -> void:
+func _draw_bolt(start: Vector2, end: Vector2, alpha: float, width: float = 4.0) -> void:
 	var delta := end - start
 	var perpendicular := Vector2(-delta.y, delta.x).normalized()
+	var jitter := minf(3.0, delta.length() * 0.16)
 	var points: Array[Vector2] = [start]
 	for i in range(1, 7):
 		var t := float(i) / 7.0
-		var offset := sin(_clock * 42.0 + float(i) * 2.7) * (3.0 if i % 2 == 0 else -3.0)
+		var offset := sin(_clock * 42.0 + float(i) * 2.7) * (jitter if i % 2 == 0 else -jitter)
 		points.append(start.lerp(end, t) + perpendicular * offset)
 	points.append(end)
 	for i in range(points.size() - 1):
-		game.draw_line(points[i], points[i + 1], Color(ELECTRIC_BLUE, alpha * 0.8), 4.0, true)
-		game.draw_line(points[i], points[i + 1], Color(ELECTRIC_CORE, alpha), 1.5, true)
+		game.draw_line(points[i], points[i + 1], Color(ELECTRIC_BLUE, alpha * 0.28), width + 3.0, true)
+		game.draw_line(points[i], points[i + 1], Color(ELECTRIC_BLUE, alpha * 0.9), width, true)
+		game.draw_line(points[i], points[i + 1], Color(ELECTRIC_CORE, alpha), maxf(width * 0.38, 1.0), true)

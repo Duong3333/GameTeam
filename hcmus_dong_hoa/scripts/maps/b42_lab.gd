@@ -12,7 +12,7 @@ const WALL_H := 56.0
 const FLOOR_BOTTOM := 258.0
 const DOOR_POS := Vector2(412, 252)
 const START_POS := Vector2(412, 240)
-const WALK_SPEED := 70.0
+const WALK_SPEED := 95.0
 const SEAT_RANGE := 18.0
 const ROW_TOPS := [116.0, 162.0, 208.0]
 const DESK_XS := [110.0, 240.0, 370.0]
@@ -521,7 +521,7 @@ func _paint_prompt(p: Node2D) -> void:
 		return
 	var text: String = ""
 	if _seated >= 0:
-		text = "[E] Đứng dậy (Đang tự học · thời gian x4)"
+		text = "[E] Đứng dậy (Đang tự học · thời gian x16)"
 	elif _pos.distance_to(DOOR_POS) < 26.0:
 		text = "[E] Ra ngoài"
 	else:

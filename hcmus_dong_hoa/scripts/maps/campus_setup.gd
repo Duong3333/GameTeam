@@ -398,6 +398,9 @@ func setup_stone_bench_area() -> void:
 				"position": seat_pos, "face": 0 if side < 0.0 else 1,
 				"length": 112.0, "study_seat": true, "occupied": side == study_side,
 			})
+			# setup_decor() runs before these seats are added, so register their
+			# collision here. Sitting still places the player directly on the seat.
+			solids.append(Rect2(seat_pos.x - 56.0, seat_pos.y - 9.0, 112.0, 11.0))
 		# Place the seated character's foot anchor on the bench center, slightly
 		# toward the table so the seat plank overlaps the lower legs naturally.
 		var study_pos := Vector2(center.x, center.y + study_side * (24.0 + 13.0 + 8.5 - 5.0))

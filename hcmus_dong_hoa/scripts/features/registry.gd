@@ -24,4 +24,5 @@ const LIST := [
 	"res://scripts/features/pause_menu.gd",      # Menu tạm dừng khi bấm Esc để quay về Menu chính
 	"res://scripts/features/rasengan.gd",        # Rasengan: bấm K gần NPC để tung cầu chakra
 	"res://scripts/features/save_manager.gd",    # Tự động lưu và tải tiến trình game (user://save.json)
+	"res://scripts/features/fishing.gd",         # Câu cá ở hồ sinh viên, sổ cá và nhiệm vụ tặng cá
 ]

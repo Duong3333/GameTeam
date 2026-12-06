@@ -11,7 +11,7 @@ const FLOOR_TOP := 76.0
 const FLOOR_BOTTOM := 258.0
 const DOOR_POS := Vector2(240, 250)
 const START_POS := Vector2(240, 242)
-const WALK_SPEED := 70.0
+const WALK_SPEED := 95.0
 const SEAT_RANGE := 16.0
 const DOOR_RANGE := 26.0
 
@@ -871,7 +871,7 @@ func _paint_prompt(p: Node2D) -> void:
 		return
 	var text: String = ""
 	if _seated >= 0:
-		text = "[E] Đứng dậy (Đang tự học · thời gian x4)"
+		text = "[E] Đứng dậy (Đang tự học · thời gian x16)"
 	elif _pos.distance_to(DOOR_POS) < 26.0:
 		text = "[E] Ra ngoài"
 	else:
@@ -895,12 +895,12 @@ func _paint_choice_menu(p: Node2D) -> void:
 		p.draw_string(p.font, Vector2(98, 102), "Tòa D · Chọn phòng học", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("ffe28a"))
 		p.draw_string(p.font, Vector2(100, 124), "[1] Thực hành Cơ sở lập trình (Phòng máy tính)", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
 		p.draw_string(p.font, Vector2(100, 141), "[2] Toán rời rạc (Giảng đường)", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
-		p.draw_string(p.font, Vector2(100, 159), "[Esc] Hủy", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.65))
+		p.draw_string(p.font, Vector2(100, 159), "[E] Hủy", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.65))
 	elif _choice_building == "F":
 		p.draw_string(p.font, Vector2(98, 102), "Tòa F · Chọn phòng học", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("ffe28a"))
 		p.draw_string(p.font, Vector2(100, 124), "[1] Vi tích phân 1 (Phòng học 1)", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
 		p.draw_string(p.font, Vector2(100, 141), "[2] Cơ sở lập trình lý thuyết (Phòng học 2)", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
-		p.draw_string(p.font, Vector2(100, 159), "[Esc] Hủy", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.65))
+		p.draw_string(p.font, Vector2(100, 159), "[E] Hủy", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.65))
 
 func draw_front_layer() -> void:
 	if inside or _choice_building != "" or game.is_busy():

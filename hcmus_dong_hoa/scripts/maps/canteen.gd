@@ -96,7 +96,7 @@ const FLOOR_BOTTOM := 258.0
 const DOOR_IN := Vector2(412, 252)
 const START_POS := Vector2(412, 236)
 const COUNTER := Rect2(14, 66, 222, 30)
-const WALK_SPEED := 70.0
+const WALK_SPEED := 95.0
 const NPC_SPEED := 20.0
 const MAX_QTY := 9
 const BAG_CAP := 24              # sức chứa túi đồ (tổng số món)
@@ -132,18 +132,18 @@ const WF_STEP := 350
 const IG := 4.0
 const IG_ORG := Vector2(14.0, 62.0)
 const ICON_OF := {"com_ga": "hop_com", "com_suon": "hop_com", "mi_xao": "hop_com", "banh_mi": "banh_mi", "tra_dao": "tra", "tra_tac": "ly_nuoc", "nuoc_suoi": "chai_nuoc"}
-const STAFF_GREET := [
+var STAFF_GREET := [
 	"Chào em! Căn tin có cơm, mì, bánh mì và nước uống. Em cần gì cứ hỏi nhé.",
 	"Xin chào! Em muốn xem thực đơn hay cần tư vấn món nào không?",
 	"Chào em, hôm nay căn tin đông lắm. Chọn món rồi tìm chỗ ngồi nhé!",
 ]
-const ASK_LINES := [
+var ASK_LINES := [
 	"Cơm gà và cơm sườn là hai món bán chạy nhất. Em cần ăn nhanh thì có mì xào.",
 	"Bánh mì hợp để ăn nhẹ giữa buổi. Trà đào, trà tắc mát lạnh, nước suối lúc nào cũng có.",
 	"Cạnh quầy có cốc nhựa và máy nước. Em lấy cốc rồi tự lấy nước nhé, dùng xong bỏ cốc vào thùng rác.",
 	"Muốn ngồi ăn thì cứ chọn bàn trống trong nhà hoặc ngoài sân. Bấm T khi ngồi để đặt đồ lên bàn.",
 ]
-const TEACHER_LINES := ["Cho thầy một ly nước nhé.", "Hôm nay căn tin đông sinh viên quá.", "Nghỉ giải lao một chút rồi vào lớp.", "Ở đây trà mát lắm."]
+var TEACHER_LINES := ["Cho thầy một ly nước nhé.", "Hôm nay căn tin đông sinh viên quá.", "Nghỉ giải lao một chút rồi vào lớp.", "Ở đây trà mát lắm."]
 const MENU := [
 	{"id": "com_ga", "name": "Cơm gà", "price": 25000},
 	{"id": "com_suon", "name": "Cơm sườn", "price": 30000},
@@ -153,13 +153,13 @@ const MENU := [
 	{"id": "tra_tac", "name": "Trà tắc", "price": 10000},
 	{"id": "nuoc_suoi", "name": "Nước suối", "price": 8000},
 ]
-const STUDENT_LINES := [
+var STUDENT_LINES := [
 	"Bạn ăn gì hôm nay?", "Căn tin đông ghê!", "Bạn muốn ngồi chung bàn không?", "Mình vừa học xong tiết buổi sáng.",
 	"Món cơm ở đây khá ngon!", "Trà đào ở đây mát lắm.", "Chiều nay mình có tiết thực hành.", "Bánh mì ở đây giòn ghê.",
 	"Sắp thi giữa kỳ rồi, lo quá...", "Mình hay ngồi sân ngoài, thoáng mát.", "Nhớ dọn khay khi ăn xong nha!",
 	"Hôm nay có cơm sườn, mình gọi liền.", "Ăn xong mình lên thư viện học bài.", "Gió ngoài sân mát thật đấy.",
 ]
-const STAFF_LINES := [
+var STAFF_LINES := [
 	"Xin chào! Bạn muốn mua gì?", "Hôm nay có nhiều món ngon lắm.", "Bạn chọn món trên menu nhé!",
 	"Cơm gà hôm nay mới nấu, còn nóng đó!", "Trà đào mát lạnh, bạn thử không?", "Cảm ơn bạn, chúc ngon miệng!",
 ]
@@ -250,6 +250,11 @@ var _ig_blk := PackedByteArray()
 
 func _ready() -> void:
 	_rng.seed = 2468
+	STAFF_GREET = DialogueData.get_string_array("canteen", "staff_greet", STAFF_GREET)
+	ASK_LINES = DialogueData.get_string_array("canteen", "ask_lines", ASK_LINES)
+	TEACHER_LINES = DialogueData.get_string_array("canteen", "teacher_lines", TEACHER_LINES)
+	STUDENT_LINES = DialogueData.get_string_array("canteen", "student_lines", STUDENT_LINES)
+	STAFF_LINES = DialogueData.get_string_array("canteen", "staff_lines", STAFF_LINES)
 	# Đăng ký trước setup_collision(): va chạm, minimap, tên khu vực tự có từ BUILDINGS / ZONES.
 	game.BUILDINGS.append(["CĂN TIN", BUILDING.position.x, BUILDING.position.y, BUILDING.size.x, BUILDING.size.y, C_WALL, Color("4f7a2a"), "Căn tin HCMUS - cơm, mì, bánh mì, trà. Bấm E ở cửa để vào."])
 	game.ZONES.append(["Sân căn tin HCMUS - bàn ghế sắt ngoài trời", Rect2(368, 0, 366, 180)])

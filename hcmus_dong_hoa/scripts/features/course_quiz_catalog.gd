@@ -63,7 +63,6 @@ static func course_name(course_code: String) -> String:
 	return str(COURSE_NAMES.get(course_code, course_code))
 
 static func homework_enabled(course_code: String) -> bool:
-	# Theo yêu cầu hiện tại: bài tập về nhà được giao sau tiết CSLT lý thuyết.
 	return course_code == "CSLT_THEORY"
 
 static func has_class_bank(course_code: String) -> bool:

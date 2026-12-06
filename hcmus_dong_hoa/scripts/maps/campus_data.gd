@@ -4,7 +4,7 @@ extends Node2D
 # Câu NPC hay nói: LINES.
 
 const WORLD := Vector2(2500, 1500)
-const SPEED := 70.0
+const SPEED := 115.0
 const GATE_X := 1262.0
 const GATE_W := 120.0
 const GATE_Y := 1430.0

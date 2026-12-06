@@ -4,6 +4,8 @@ extends "res://scripts/draw/newcharacters.gd"
 const BG_MARGIN := 400.0
 const BG_TRIGGER := 120.0
 
+var _minimap_tex: ImageTexture
+
 func _draw() -> void:
 	var cc := cam.get_screen_center_position()
 	view = Rect2(cc - Vector2(262, 152), Vector2(524, 304))
@@ -48,16 +50,22 @@ func draw_sorted_items() -> void:
 	# from hiding the desks or the characters sitting at them.
 	for table_center in study_tables:
 		_draw_study_table(table_center)
+	var cull := view.grow(48.0)
 	for t in trees:
-		items.append([float(t[1]), 0, t])
+		if cull.has_point(Vector2(float(t[0]), float(t[1]))):
+			items.append([float(t[1]), 0, t])
 	for n in npcs:
-		items.append([n.pos.y, 1, n])
+		if cull.has_point(n.pos):
+			items.append([n.pos.y, 1, n])
 	for l in lamps:
-		items.append([l.y, 3, l])
+		if cull.has_point(l):
+			items.append([l.y, 3, l])
 	for bn in benches:
-		items.append([get_bench_position(bn).y, 4, bn])
+		if cull.has_point(get_bench_position(bn)):
+			items.append([get_bench_position(bn).y, 4, bn])
 	# Cổng trường: vẽ cột và xà ngang cổng HCMUS theo chiều sâu y để nhân vật đi xuyên bên dưới
-	items.append([GATE_Y + 14.0, 6, null])
+	if view.intersects(Rect2(GATE_X - 100.0, GATE_Y - 70.0, GATE_W + 200.0, 100.0)):
+		items.append([GATE_Y + 14.0, 6, null])
 	# Mái vòm hành lang xanh lá: vẽ mái vòm che trên đầu nhân vật khi đi vào trong
 	if SHOW_VEGETATION:
 		for sec in WALKWAY_SECTIONS:
@@ -141,13 +149,20 @@ func _draw_minimap_rect(origin: Vector2, rect: Rect2, scale: float, color: Color
 		color
 	)
 
-func draw_minimap() -> void:
-	var o := cam.get_screen_center_position() - Vector2(240, 135) + Vector2(376, 40)
+func _ensure_minimap_tex() -> void:
+	if _minimap_tex != null:
+		return
+	var img := Image.create(96, 60, false, Image.FORMAT_RGBA8)
+	img.fill(Color("4f8a45"))
 	var sc := 96.0 / WORLD.x
-	rc(o.x - 2, o.y - 2, 100, 64, Color(0, 0, 0, 0.6))
-	rc(o.x, o.y, 96, 60, Color("4f8a45"))
 	var road_color := Color("6a7078")
 	var sidewalk_color := Color("dccaa0")
+	var paint_rect := func(rect: Rect2, col: Color) -> void:
+		var rx := clampi(int(round(rect.position.x * sc)), 0, 96)
+		var ry := clampi(int(round(rect.position.y * sc)), 0, 60)
+		var rw := maxi(1, int(round(rect.size.x * sc)))
+		var rh := maxi(1, int(round(rect.size.y * sc)))
+		img.fill_rect(Rect2i(rx, ry, mini(rw, 96 - rx), mini(rh, 60 - ry)), col)
 	for road in [
 		Rect2(0, 879, WORLD.x, 211),
 		Rect2(1268, 0, 109, 879),
@@ -156,7 +171,7 @@ func draw_minimap() -> void:
 		Rect2(669, 191, WORLD.x - 669, 63),
 		GATE_APPROACH_ROAD,
 	]:
-		_draw_minimap_rect(o, road, sc, road_color)
+		paint_rect.call(road, road_color)
 	for sidewalk in [
 		Rect2(0, 835, WORLD.x, 44),
 		Rect2(0, 1090, 1098, 80),
@@ -181,12 +196,20 @@ func draw_minimap() -> void:
 		Rect2(0, GATE_Y, GATE_X - 14, 14),
 		Rect2(GATE_X + GATE_W + 14, GATE_Y, WORLD.x - GATE_X - GATE_W - 14, 14),
 	]:
-		_draw_minimap_rect(o, sidewalk, sc, sidewalk_color)
-	_draw_minimap_rect(o, PARKING1_RECT, sc, Color("8d939c"))
-	_draw_minimap_rect(o, PARKING2_RECT, sc, Color("8d939c"))
+		paint_rect.call(sidewalk, sidewalk_color)
+	paint_rect.call(PARKING1_RECT, Color("8d939c"))
+	paint_rect.call(PARKING2_RECT, Color("8d939c"))
 	for b in BUILDINGS:
-		rc(o.x + b[1] * sc, o.y + b[2] * sc, b[3] * sc, b[4] * sc, Color("e0b84a"))
-	rc(o.x + DIEUHANH.position.x * sc, o.y + DIEUHANH.position.y * sc, DIEUHANH.size.x * sc, DIEUHANH.size.y * sc, Color("e8e2d0"))
+		paint_rect.call(Rect2(b[1], b[2], b[3], b[4]), Color("e0b84a"))
+	paint_rect.call(DIEUHANH, Color("e8e2d0"))
+	_minimap_tex = ImageTexture.create_from_image(img)
+
+func draw_minimap() -> void:
+	_ensure_minimap_tex()
+	var o := cam.get_screen_center_position() - Vector2(240, 135) + Vector2(376, 40)
+	var sc := 96.0 / WORLD.x
+	rc(o.x - 2, o.y - 2, 100, 64, Color(0, 0, 0, 0.6))
+	draw_texture_rect(_minimap_tex, Rect2(o.x, o.y, 96, 60), false)
 	draw_circle(o + FOUNT * sc, 2.5, Color("6fb7e0"))
 	if int(clock * 3.0) % 2 == 0:
 		rc(o.x + player.x * sc - 1.5, o.y + player.y * sc - 1.5, 3, 3, Color.WHITE)
