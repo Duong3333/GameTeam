@@ -81,6 +81,7 @@ func ctext(t: String, x: float, y: float, w: float, sz: int, c: Color) -> void:
 func _ready() -> void:
 	for id in ROLE_NPCS:
 		var info: Dictionary = ROLE_NPCS[id]
+		var dlg: Dictionary = DialogueData.get_role_npc_info(id, info.name, info.lines)
 		var p: Vector2 = info.home
 		var found: bool = not game.blocked(p)
 		var r := 4.0
@@ -92,7 +93,7 @@ func _ready() -> void:
 					found = true
 					break
 			r += 4.0
-		var npc: Dictionary = {"role": id, "name": info.name, "lines": info.lines, "line_i": 0, "home": p, "pos": p,
+		var npc: Dictionary = {"role": id, "name": dlg.name, "lines": dlg.lines, "line_i": 0, "home": p, "pos": p,
 			"dir": Vector2.ZERO, "timer": randf_range(0.5, 2.0), "face": 0, "anim": 0.0, "idle_t": randf() * 6.0,
 			"say": "", "say_t": 0.0, "talk": 0.0, "sched": false, "hidden": false}
 		if TEACHERS.has(id):   # giáo viên: do _update_teacher điều khiển, bắt đầu ngày ở ngoài trường

@@ -521,7 +521,7 @@ func _paint_prompt(p: Node2D) -> void:
 		return
 	var text: String = ""
 	if _seated >= 0:
-		text = "[E] Đứng dậy (Đang tự học · thời gian x4)"
+		text = "[E] Đứng dậy (Đang tự học · thời gian x16)"
 	elif _pos.distance_to(DOOR_POS) < 26.0:
 		text = "[E] Ra ngoài"
 	else:

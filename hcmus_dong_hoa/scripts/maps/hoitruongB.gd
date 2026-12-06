@@ -136,6 +136,7 @@ static func validate_layout() -> bool:
 	return ok
 
 func _ready() -> void:
+	MC_LINES = DialogueData.get_string_array("hoitruong_b", "mc_lines", MC_LINES)
 	if OS.is_debug_build():
 		assert(validate_layout())
 	_layer = CanvasLayer.new()

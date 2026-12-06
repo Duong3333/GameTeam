@@ -1,0 +1,284 @@
+{
+  "campus_npc_lines": [
+    "Thi chưa?",
+    "Deadline!",
+    "Đi ăn không?",
+    "Đến giờ học rồi!",
+    "Mượn tui cây bút",
+    "Nhà ăn đông quá",
+    "Sáng nay có kiểm tra!",
+    "Ngủ quên mất...",
+    "Lên thư viện không?"
+  ],
+  "role_npcs": {
+    "thay_ltc": {
+      "name": "Thầy LTC",
+      "lines": [
+        "Bài này dễ mà, mấy em thi 27 điểm thì như gãi ngứa.",
+        "Mấy phần này mấy em biết rồi, thầy cho qua nhe."
+      ]
+    },
+    "thay_ldk": {
+      "name": "Thầy LĐK",
+      "lines": [
+        "Thầy thấy điểm tuần này cao lắm, hay hôm nay mình Harmony nha các em.",
+        "Các em mở máy làm bài test trên Moodles nhé."
+      ]
+    },
+    "thay_lkh": {
+      "name": "Thầy LKH",
+      "lines": [
+        "Em nhớ làm bài thực hành Vi tích phân trước khi vào lab nhé.",
+        "Đạo hàm mà sai dấu là mất điểm oan đó em."
+      ]
+    },
+    "thay_nkt": {
+      "name": "Thầy NKT",
+      "lines": [
+        "Đồ thị này thầy cho các em vẽ bằng tay, đừng chép của bạn nha.",
+        "Quan hệ mà không có tính phản xạ là thầy trừ điểm đó."
+      ]
+    },
+    "thay_dnhd": {
+      "name": "Thầy DNHD",
+      "lines": [
+        "Các em làm game vibe code mà không hiểu gì thì có khác gì thầy thời 10 năm trước đâu",
+        "Tại sao người ta lại không cấm thuốc lá",
+        "Bài toán 10 tỷ VND cho ai xử lí được vấn đề lụt ở thành phố"
+      ]
+    },
+    "bao_ve": {
+      "name": "Bác bảo vệ",
+      "lines": [
+        "Hôm nay ăn mặc đẹp đấy chàng trai.",
+        "Mà thẻ sinh viên của em đâu?"
+      ]
+    },
+    "giu_xe": {
+      "name": "Bác giữ xe",
+      "lines": [
+        "Cứ giữ thói quen đi sớm này nhé chàng trai.",
+        "Chúc cậu có một ngày tốt lành."
+      ]
+    },
+    "lao_cong": {
+      "name": "Cô lao công",
+      "lines": [
+        "Phải lau dọn sạch sẽ để có môi trường tốt hơn cho các con học mới được.",
+        "Lao động là vinh quang."
+      ]
+    }
+  },
+  "day_stories": {
+    "0": [
+      "☀  Sáng thứ Hai, tiếng chuông báo tiết đầu vang lên từ phía Nhà Thể Dục.",
+      "Bạn siết quai ba lô, hít một hơi rồi bước vào khuôn viên — học kỳ đầu tiên chính thức bắt đầu.",
+      "Ở sân trường, vài gương mặt mới cũng đang loay hoay tìm đường như bạn."
+    ],
+    "1": [
+      "🧮  Thứ Ba, bạn có ca thực hành Vi tích phân ở B4.2 rồi học lý thuyết buổi chiều.",
+      "Thầy LKH nhắc cả lớp ghi lại câu nào chưa hiểu để hỏi sau giờ học.",
+      "Bác bảo vệ bảo rằng hồ trường có vài con cá rất khó câu."
+    ],
+    "2": [
+      "💻  Thứ Tư, Cơ sở lập trình chiếm gần hết buổi sáng.",
+      "Buổi chiều, bạn có ca thực hành Nhập môn Công nghệ Thông tin ở Tòa D.",
+      "Thầy LĐK nhắc kiểm tra lại bài trước khi nộp — hôm nay lịch học khá dày."
+    ],
+    "3": [
+      "🖥  Thứ Năm, tiết Nhập môn Công nghệ Thông tin ở Tòa E bắt đầu lúc 12:40.",
+      "Thầy DNHD nhắc cả lớp đừng chỉ làm game bằng vibe code mà không hiểu chương trình.",
+      "Nhớ vào đúng phòng và ngồi vào bàn trước khi hết tiết nhé."
+    ],
+    "4": [
+      "🎵  Thứ Sáu, bạn có ca thực hành Toán rời rạc buổi sáng.",
+      "Sau giờ học, hội trường B mở cửa cho sinh viên ngồi nghỉ và nghe thử chương trình cuối tuần.",
+      "Thử ngồi yên một chút — có khi gặp được người cần giúp."
+    ],
+    "5": [
+      "🎣  Thứ Bảy. Không có tiết học, khu hồ yên ắng hơn thường lệ.",
+      "Bác bảo vệ đố bạn câu được cá koi vàng — nghe nói cả tháng mới có người gặp một lần.",
+      "Cẩn thận kẻo vớt lên đôi dép tổ ong của ai đó."
+    ],
+    "6": [
+      "🌿  Chủ nhật. Bạn ghé cổng trường trước khi bắt đầu tuần mới.",
+      "Bác bảo vệ kể chuyện ngày xưa từng cứu một con cá mắc cạn ở mép hồ.",
+      "Tặng bác một con cá bạn câu được — coi như lời cảm ơn vì đã chỉ chỗ câu."
+    ],
+    "7": [
+      "📝  Tuần 2 bắt đầu. Thời khóa biểu đã vào nếp hơn tuần trước.",
+      "Thầy LTC nhắc lịch nộp bài tập tuần này vào cuối tiết Vi tích phân.",
+      "Bạn ghi vội vào sổ: \"Nộp bài trước Thứ 6.\""
+    ],
+    "10": [
+      "💡  Thầy LĐK hướng dẫn vòng lặp trong buổi thực hành CSLT — \"Cứ lặp đến khi đúng.\"",
+      "Cả lớp cười. Bạn ghi câu đó vào lề vở."
+    ],
+    "11": [
+      "🌧  Mưa nhỏ. Mái hiên Tòa C đông người trú mưa hơn thường lệ.",
+      "Ai đó để quên ô màu xanh ở gốc cột — đến tối vẫn chưa thấy ai lấy.",
+      "Thời tiết mưa khiến buổi học cuối ngày trở nên buồn ngủ hơn."
+    ],
+    "13": [
+      "🤔  Chủ nhật tuần 2. Bài tập CSLT đã nộp từ thứ Sáu.",
+      "Bạn tranh thủ nghỉ ngơi, nhưng trong đầu vẫn nghĩ về mấy câu cuối cùng của bài.",
+      "Ít nhất deadline đầu tiên đã qua. Thở phào."
+    ],
+    "14": [
+      "🌞  Thứ Hai tuần 3. Bạn bắt đầu quen với nhịp sống đại học.",
+      "Dậy sớm hơn, ngủ muộn hơn — nghe có vẻ mâu thuẫn nhưng đó là thực tế.",
+      "Hai tuần trôi qua. Còn 15 tuần nữa của học kỳ."
+    ],
+    "21": [
+      "📊  Tuần 4. GPA chưa cập nhật nhưng bạn tự cảm thấy mình đang... cố gắng.",
+      "Trong sổ tay, bài thực hành Vi tích phân vẫn còn hạn nộp vào cuối tuần.",
+      "Bạn mở máy tính lúc 10 giờ đêm. Màn hình quen thuộc hiện ra."
+    ],
+    "27": [
+      "🏋  Tuần 4 đang trôi qua nhanh chóng. Lịch học dày đặc không còn xa lạ nữa.",
+      "Điểm danh, ngồi đúng chỗ, ghi chép — thói quen hình thành từ lúc nào.",
+      "Bác bảo vệ hôm nay chào bạn bằng tên — chắc đã quen mặt rồi."
+    ],
+    "34": [
+      "⚠  Thầy LĐK thông báo: \"Tuần 8 thi giữa kỳ CSLT. Các em chuẩn bị kỹ nhé.\"",
+      "Cả lớp im lặng vài giây rồi nhao nhao hỏi \"Thi những gì thầy ơi?\"",
+      "Bạn mở lại tất cả bài ghi từ đầu kỳ. Nhiều hơn tưởng tượng."
+    ],
+    "42": [
+      "🧠  Tuần 7. Phòng thư viện đông kín người ôn thi.",
+      "Giữa kỳ còn 1 tuần nữa — không khí bắt đầu căng thẳng.",
+      "Bạn tự nhủ: học đều còn hơn nhồi nhét."
+    ],
+    "48": [
+      "📋  Ngày mai bắt đầu tuần thi giữa kỳ. CSLT sẽ thi vào buổi học thứ Năm.",
+      "Bạn kiểm tra lại lịch thi và xếp tài liệu cần ôn lên bàn.",
+      "Tuần này sẽ dài đây."
+    ],
+    "51": [
+      "📝  Ngày mai thi giữa kỳ CSLT trong tiết của thầy LĐK.",
+      "Thầy LTC nhắc: tuần sau đến lượt giữa kỳ Vi tích phân.",
+      "\"Chưa xong đâu\" — câu nói quen thuộc của mùa thi."
+    ],
+    "52": [
+      "✏  Thi giữa kỳ CSLT. Thầy LĐK ra đề — 60 phút, không được xem tài liệu.",
+      "Bàn tay bạn gõ phím nhanh hơn bình thường. Đồng hồ đếm ngược.",
+      "Nộp bài. Bước ra khỏi phòng. Thở."
+    ],
+    "58": [
+      "📐  Thi Vi tích phân giữa kỳ. Tích phân từng phần — bài số 3 khó nhất.",
+      "Thầy LTC đi qua dãy bàn, nhìn vào tờ bài của bạn rồi gật đầu.",
+      "Không biết có phải dấu hiệu tốt không."
+    ],
+    "62": [
+      "📈  Điểm giữa kỳ CSLT vừa được công bố.",
+      "Bạn nhìn vào điểm của mình — cảm giác lẫn lộn giữa nhẹ nhõm và muốn làm tốt hơn.",
+      "Còn nửa học kỳ. Vẫn còn kịp."
+    ],
+    "70": [
+      "🍂  Tuần 11. Thời tiết bắt đầu mát hơn một chút.",
+      "Sinh viên năm 2, năm 3 đang bàn chuyện đăng ký môn học kỳ sau.",
+      "Bạn nhắc nhở: học kỳ này chưa xong, từ từ đã."
+    ],
+    "77": [
+      "💼  Tuần 12. Câu lạc bộ IT thông báo tuyển thành viên mới.",
+      "Một vài người bạn rủ tham gia. Bạn ghi tên vào — biết đâu hay.",
+      "Điểm rèn luyện có thể tăng nếu tham gia tích cực."
+    ],
+    "84": [
+      "🔔  Tuần 13. Thầy NKT nhắc bài tập Toán rời rạc nộp cuối tuần.",
+      "Bài chứng minh đồ thị Euler — nghe hay nhưng làm thì đau đầu.",
+      "Bạn ngồi lại thư viện đến 4 giờ chiều. Bác bảo vệ nhắc giờ đóng cổng."
+    ],
+    "91": [
+      "🏆  Tuần 14. Học kỳ dần về đích. Mọi thứ bắt đầu dồn vào cuối kỳ.",
+      "Deadline, bài tập lớn, ôn thi — danh sách việc cần làm dài ra mỗi ngày.",
+      "Nhưng bạn đã đi được đến đây rồi. Thêm một chút nữa thôi."
+    ],
+    "98": [
+      "⚡  Tuần 15. Thầy LĐK ra bài tập lập trình cuối kỳ — lớn nhất từ trước đến nay.",
+      "\"Làm theo nhóm 2 người, nộp trước tuần thi cuối kỳ.\"",
+      "Bạn nhắn tin cho người bạn cùng nhóm: \"Bắt đầu chưa?\""
+    ],
+    "105": [
+      "📚  Tuần 16 — TUẦN THI CUỐI KỲ. Lịch thi dán khắp bảng thông báo.",
+      "Thư viện mở cửa đến 5 giờ chiều — bạn tranh thủ đến ôn bài sau giờ học.",
+      "Đây là chặng cuối. Tập trung."
+    ],
+    "108": [
+      "🧠  Tuần thi cuối kỳ. Lịch CSLT dán kín bảng thông báo.",
+      "Bạn dành buổi sáng ở thư viện rà lại thuật toán và những dòng code còn bỏ dở.",
+      "Còn vài ngày nữa là đến môn thi cuối cùng. Không được chủ quan."
+    ],
+    "114": [
+      "📐  Thi cuối kỳ Vi tích phân. Thầy LTC ra đề vừa sức — không dễ, không quá khó.",
+      "Bạn làm được phần lớn bài. Còn 10 phút — kiểm tra lại.",
+      "Nộp bài. Ra ngoài. Nắng chiều trải dài trên sân trường."
+    ],
+    "116": [
+      "🎓  Kỳ thi cuối cùng kết thúc. Bạn đứng ở sân trường nhìn lại.",
+      "Học kỳ 1 — 17 tuần — đã qua.",
+      "Dù kết quả thế nào, bạn đã trải qua tất cả. Chờ bảng điểm thôi."
+    ]
+  },
+  "canteen": {
+    "staff_greet": [
+      "Chào em! Căn tin có cơm, mì, bánh mì và nước uống. Em cần gì cứ hỏi nhé.",
+      "Xin chào! Em muốn xem thực đơn hay cần tư vấn món nào không?",
+      "Chào em, hôm nay căn tin đông lắm. Chọn món rồi tìm chỗ ngồi nhé!"
+    ],
+    "ask_lines": [
+      "Cơm gà và cơm sườn là hai món bán chạy nhất. Em cần ăn nhanh thì có mì xào.",
+      "Bánh mì hợp để ăn nhẹ giữa buổi. Trà đào, trà tắc mát lạnh, nước suối lúc nào cũng có.",
+      "Cạnh quầy có cốc nhựa và máy nước. Em lấy cốc rồi tự lấy nước nhé, dùng xong bỏ cốc vào thùng rác.",
+      "Muốn ngồi ăn thì cứ chọn bàn trống trong nhà hoặc ngoài sân. Bấm T khi ngồi để đặt đồ lên bàn."
+    ],
+    "teacher_lines": [
+      "Cho thầy một ly nước nhé.",
+      "Hôm nay căn tin đông sinh viên quá.",
+      "Nghỉ giải lao một chút rồi vào lớp.",
+      "Ở đây trà mát lắm."
+    ],
+    "student_lines": [
+      "Bạn ăn gì hôm nay?",
+      "Căn tin đông ghê!",
+      "Bạn muốn ngồi chung bàn không?",
+      "Mình vừa học xong tiết buổi sáng.",
+      "Món cơm ở đây khá ngon!",
+      "Trà đào ở đây mát lắm.",
+      "Chiều nay mình có tiết thực hành.",
+      "Bánh mì ở đây giòn ghê.",
+      "Sắp thi giữa kỳ rồi, lo quá...",
+      "Mình hay ngồi sân ngoài, thoáng mát.",
+      "Nhớ dọn khay khi ăn xong nha!",
+      "Hôm nay có cơm sườn, mình gọi liền.",
+      "Ăn xong mình lên thư viện học bài.",
+      "Gió ngoài sân mát thật đấy."
+    ],
+    "staff_lines": [
+      "Xin chào! Bạn muốn mua gì?",
+      "Hôm nay có nhiều món ngon lắm.",
+      "Bạn chọn món trên menu nhé!",
+      "Cơm gà hôm nay mới nấu, còn nóng đó!",
+      "Trà đào mát lạnh, bạn thử không?",
+      "Cảm ơn bạn, chúc ngon miệng!"
+    ]
+  },
+  "hoitruong_b": {
+    "mc_lines": [
+      "Cùng giữ khuôn viên sạch đẹp: hãy bỏ rác đúng nơi quy định nhé!",
+      "An toàn giao thông bắt đầu từ việc đội mũ bảo hiểm và đi đúng làn đường.",
+      "Hãy tiết kiệm điện, nước và nhắc nhau bảo vệ môi trường học tập.",
+      "Nếu thấy bạn gặp khó khăn, đừng ngại hỏi thăm hoặc báo với thầy cô."
+    ]
+  },
+  "thu_vien": {
+    "librarian_name": "Cô thủ thư",
+    "borrow_success": "Cô cho em mượn \"%s\". Nhớ trả trong %d ngày nhé. Có sách trong tay, em học hiệu quả hơn đó!",
+    "return_on_time": "Cảm ơn em đã trả sách đúng hạn!",
+    "return_late": "Em trả trễ hạn rồi đó. Lần sau nhớ trả đúng hẹn nhé.",
+    "quest_done_today": "Hôm nay em giúp cô xong rồi, cảm ơn em nhé. Mai cô lại nhờ.",
+    "quest_assign": "Có %d cuốn sách bị bỏ quên trên lối đi. Em nhặt giúp cô rồi quay lại báo nhé.",
+    "quest_progress": "Em mới nhặt được %d/%d cuốn thôi. Sách nằm trên lối đi giữa các bàn và kệ.",
+    "quest_reward": "Cảm ơn em! Thưởng cho em ít điểm rèn luyện và một chút GPA."
+  }
+}

@@ -203,6 +203,7 @@ var _bg: ColorRect
 var _story_label: RichTextLabel
 var _hint_label: Label
 var _shown_days: Dictionary = {}   # {day: true} để không hiện 2 lần
+var _stories: Dictionary = {}
 var _visible: bool = false
 var _was_paused: bool = false
 
@@ -239,6 +240,7 @@ func get_week_one_quest_version() -> int:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_stories = DialogueData.get_day_stories(DAY_STORIES)
 	_layer = CanvasLayer.new()
 	_layer.layer = 33   # trên daily_summary (32)
 	_layer.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -269,7 +271,7 @@ func _process(delta: float) -> void:
 	if get_tree().paused or game.is_busy():
 		return
 
-	if DAY_STORIES.has(game.day) and not _shown_days.has(game.day):
+	if _stories.has(game.day) and not _shown_days.has(game.day):
 		_show_story(game.day)
 	elif game.day >= 117 and not _endgame_shown:
 		_show_semester_endgame()
@@ -297,7 +299,7 @@ func _show_story(day: int) -> void:
 	_current_story_day = day
 	_shown_days[day] = true
 	_was_paused = get_tree().paused
-	var lines: Array = DAY_STORIES[day]
+	var lines: Array = _stories[day]
 	if day == 116:
 		lines = _semester_ending_lines()
 	_full_text = "\n".join(lines)

@@ -70,7 +70,8 @@ func update_npcs(delta: float) -> void:
 			n.timer = randf_range(1.0, 3.0)
 			n.dir = [Vector2.ZERO, Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT][randi() % 5]
 			if randf() < 0.18:
-				n.say = LINES[randi() % LINES.size()]
+				var npc_lines: Array = DialogueData.get_string_array("campus_npc_lines", "", LINES)
+				n.say = str(npc_lines[randi() % npc_lines.size()])
 				n.say_t = 2.2
 		var np: Vector2 = move_entity(n.pos, n.dir * 22.0 * delta)
 		if np == n.pos and n.dir != Vector2.ZERO:
