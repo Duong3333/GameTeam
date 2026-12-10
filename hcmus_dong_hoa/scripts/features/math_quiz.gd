@@ -28,7 +28,7 @@ const INTERACT_RANGE := 36.0
 const PANEL_SIZE := Vector2(460, 260)
 const GPA_PENALTY := 0.1
 const CLASS_GPA_PER_CORRECT := 0.02
-const LIBRARY_REVIEW_GPA_PER_CORRECT := 0.01
+const LIBRARY_REVIEW_GPA_PER_CORRECT := 0.0
 const OFFICIAL_EXAM_ATTEMPTS_PATH := "user://official_exam_attempts.json"
 
 enum State { MENU, PLAY, RESULT }
@@ -1261,11 +1261,8 @@ func end_round() -> void:
 	var gpa_change := 0.0
 
 	if library_review_mode:
-		if game.stats != null and game.stats.has_method("set_gpa"):
-			var previous_gpa := float(game.stats.gpa)
-			game.stats.set_gpa(previous_gpa + LIBRARY_REVIEW_GPA_PER_CORRECT * float(correct_count))
-			gpa_change = float(game.stats.gpa) - previous_gpa
-			gpa_increased = gpa_change > 0.0
+		gpa_change = 0.0
+		gpa_increased = false
 	elif academic_quiz_mode:
 		gpa_change = CLASS_GPA_PER_CORRECT * float(correct_count)
 		if game.stats != null and game.stats.has_method("set_gpa"):
@@ -1307,8 +1304,7 @@ func end_round() -> void:
 	show_state(State.RESULT)
 
 	if library_review_mode:
-		if gpa_increased:
-			npc_say("Ôn tập tại thư viện được cộng %.2f GPA. Làm tốt lắm!" % gpa_change)
+		npc_say("Đã hoàn thành lượt ôn tập tại thư viện (%d/%d câu đúng)." % [correct_count, round_len])
 	elif not academic_quiz_mode:
 		if gpa_deducted:
 			if is_programming_exam:

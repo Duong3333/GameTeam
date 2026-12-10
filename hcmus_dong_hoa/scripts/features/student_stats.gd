@@ -17,7 +17,7 @@ const MIDTERM_TUITION_WEEK := 8
 const FINAL_TUITION_WEEK := 16
 const TUITION_AMOUNT := 100000
 
-var gpa := 3.0   # GPA lúc bắt đầu
+var gpa := 2.0   # GPA lúc bắt đầu
 var drl := 70    # điểm rèn luyện lúc bắt đầu
 var wallet: Node = null          # ví dùng chung (canteen.gd); chưa gắn thì dùng ví tạm bên dưới
 var _local_money := START_MONEY

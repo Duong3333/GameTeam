@@ -181,6 +181,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				game.skip_days(1)
 			KEY_5:
 				game.skip_days(7)
+			KEY_6:
+				stats.set_gpa(float(stats.get("gpa")) + 0.1)
+				_add_popup("+0.10 GPA", ACCENT)
 
 func _on_drl_changed(amount: int, reason: String) -> void:
 	var text := "%s%d" % ["+" if amount > 0 else "-", absi(amount)]
