@@ -209,6 +209,8 @@ func _on_action() -> void:
 
 # ======================= CẬP NHẬT MỖI KHUNG HÌNH =======================
 
+var _ui_was_drawn := false
+
 func _process(delta: float) -> void:
 	near = (not active) and _near_shore()
 	_update_splashes(delta)
@@ -239,8 +241,10 @@ func _process(delta: float) -> void:
 			result_t += delta
 			if result_t >= RESULT_TIME:
 				finish()
-	if active or near or not splashes.is_empty():
+	var need_draw := active or near or show_bag or not splashes.is_empty()
+	if need_draw or _ui_was_drawn:
 		ui.queue_redraw()
+		_ui_was_drawn = need_draw
 
 func _update_splashes(delta: float) -> void:
 	for sp in splashes:
