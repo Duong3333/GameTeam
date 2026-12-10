@@ -33,6 +33,8 @@ func _load_judge_config() -> void:
 	var cfg: Dictionary = parsed
 	if remote_endpoint.is_empty():
 		remote_endpoint = str(cfg.get("remote_endpoint", "")).strip_edges()
+	if remote_access_token.is_empty():
+		remote_access_token = str(cfg.get("access_token", "")).strip_edges()
 	remote_timeout_seconds = maxf(float(cfg.get("timeout_seconds", 30.0)), 5.0)
 	if bool(cfg.get("force_remote_on_desktop", false)):
 		backend_mode = 1
@@ -94,13 +96,21 @@ func _rebuild_provider() -> void:
 		_provider.queue_free()
 		_provider = null
 
-	if backend_mode == 1:
+	if backend_mode == 0:
+		var local_probe := LocalGccProvider.new()
+		if local_probe.is_available():
+			_provider = local_probe
+		else:
+			local_probe.free()
+			_provider = RemoteJudgeProvider.new()
+			_provider.set("endpoint_url", remote_endpoint)
+			_provider.set("request_timeout_seconds", remote_timeout_seconds)
+			_provider.set("access_token", remote_access_token)
+	else:
 		_provider = RemoteJudgeProvider.new()
 		_provider.set("endpoint_url", remote_endpoint)
 		_provider.set("request_timeout_seconds", remote_timeout_seconds)
 		_provider.set("access_token", remote_access_token)
-	else:
-		_provider = LocalGccProvider.new()
 
 	add_child(_provider)
 	_provider.connect("execution_completed", _on_execution_completed)

@@ -18,7 +18,7 @@ func is_available() -> bool:
 	if OS.get_name() != "Windows":
 		return false
 	for candidate in _get_compiler_candidates():
-		if FileAccess.file_exists(candidate):
+		if candidate == "g++" or FileAccess.file_exists(candidate):
 			return true
 	return false
 
@@ -142,6 +142,8 @@ func _compile_windows(paths: Dictionary, compiler: String) -> Dictionary:
 	var script := """
 param([string]$Compiler, [string]$SourcePath, [string]$ExecutablePath, [string]$OutputPath, [string]$ErrorPath)
 $ErrorActionPreference = 'Stop'
+$compilerDir = Split-Path -Parent $Compiler
+if ($compilerDir -and (Test-Path $compilerDir)) { $env:Path = "$compilerDir;$env:Path" }
 $process = New-Object System.Diagnostics.Process
 $info = New-Object System.Diagnostics.ProcessStartInfo
 $info.FileName = $Compiler
@@ -190,7 +192,11 @@ func _get_compiler_candidates() -> Array[String]:
 		ProjectSettings.globalize_path("res://scripts/features/tools/gcc/bin/g++.exe"),
 		ProjectSettings.globalize_path("res://scripts/features/tools/mingw64/bin/g++.exe"),
 		ProjectSettings.globalize_path("res://tools/gcc/bin/g++.exe"),
-		ProjectSettings.globalize_path("res://tools/mingw64/bin/g++.exe")
+		ProjectSettings.globalize_path("res://tools/mingw64/bin/g++.exe"),
+		"C:/msys64/ucrt64/bin/g++.exe",
+		"C:/msys64/mingw64/bin/g++.exe",
+		"C:/mingw64/bin/g++.exe",
+		"g++"
 	]
 
 func _find_compiler(paths: Dictionary) -> String:
@@ -198,7 +204,7 @@ func _find_compiler(paths: Dictionary) -> String:
 		return ""
 	for candidate_value in paths.get("compiler_candidates", []):
 		var candidate := str(candidate_value)
-		if not FileAccess.file_exists(candidate):
+		if candidate != "g++" and not FileAccess.file_exists(candidate):
 			continue
 		var version_output: Array = []
 		var exit_code := OS.execute(candidate, PackedStringArray(["--version"]), version_output, true, true)
